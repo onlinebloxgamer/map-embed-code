@@ -42,8 +42,30 @@ const copy = editorCopy[lang];
           <button type="button" class="btn-ghost-sm" id="mm-map-pick" aria-pressed="false">{copy.dropPin}</button>
         </div>
       </div>
+      <div id="mm-pick-instruction" class="mm-pick-instruction" hidden><p role="status">{copy.pick}</p><button type="button" class="btn-ghost-sm" id="mm-cancel-pick">{copy.cancel}</button></div>
       <div class="mm-map-wrap"><div class="mm-canvas mm-editor-canvas" id="mm-canvas" aria-label={copy.preview}></div></div>
       <p id="mm-map-note" class="mm-map-note" role="status">{copy.loadingPreview}</p>
+      <dialog id="mm-marker-dialog" class="mm-dialog mm-marker-panel" aria-labelledby="mm-marker-heading">
+        <form id="mm-marker-form" class="mm-stack">
+          <h2 id="mm-marker-heading">{copy.newMarker}</h2>
+          <p class="mm-secondary-text">{copy.dragPin}</p>
+          <label>{copy.locationTitle}<input name="title" class="input" maxlength="120" required /></label>
+          <div class="mm-fields">
+            <label>{copy.latitude}<input name="lat" class="input" type="number" min="-90" max="90" step="any" inputmode="decimal" placeholder="28.613900" required /></label>
+            <label>{copy.longitude}<input name="lng" class="input" type="number" min="-180" max="180" step="any" inputmode="decimal" placeholder="77.209000" required /></label>
+          </div>
+          <div class="mm-actions"><button type="button" class="btn-ghost-sm" id="mm-copy-coordinates" disabled>{copy.copyCoordinates}</button><span id="mm-coordinate-status" class="mm-secondary-text" role="status"></span></div>
+          <label>{copy.address} <span>{copy.optional}</span><input name="address" class="input" maxlength="300" /></label>
+          <label>{copy.description} <span>{copy.optional}</span><textarea name="description" class="input" rows="2" maxlength="1000"></textarea></label>
+          <div class="mm-fields">
+            <label>{copy.color}<select name="color" class="input">{(Object.keys(COLORS) as Array<keyof typeof COLORS>).map((color) => <option value={color}>{copy[color]}</option>)}<option value="custom">{copy.custom}</option></select></label>
+            <label>{copy.icon}<select name="icon" class="input"><option value="number">{copy.numbered}</option><option value="pin">{copy.standard}</option><option value="circle">{copy.circle}</option></select></label>
+          </div>
+          <label id="mm-custom-color" hidden>{copy.customColor}<input name="customColor" class="input" type="color" value="#e63946" /></label>
+          <p id="mm-marker-error" role="alert"></p>
+          <div class="mm-actions"><button class="btn-sm" type="submit">{copy.saveLocation}</button><button class="btn-ghost-sm" type="button" data-close>{copy.cancel}</button></div>
+        </form>
+      </dialog>
     </section>
   </div>
 
@@ -100,24 +122,6 @@ const copy = editorCopy[lang];
       <p id="mm-copy-status" role="status"></p>
     </div>
   </div>
-
-  <dialog id="mm-marker-dialog" class="mm-dialog" aria-labelledby="mm-marker-heading">
-    <form id="mm-marker-form" class="mm-stack">
-      <h2 id="mm-marker-heading">{copy.newMarker}</h2>
-      <label>{copy.locationTitle}<input name="title" class="input" maxlength="120" required /></label>
-      <label>{copy.address} <span>{copy.optional}</span><input name="address" class="input" maxlength="300" /></label>
-      <label>{copy.description} <span>{copy.optional}</span><textarea name="description" class="input" rows="2" maxlength="1000"></textarea></label>
-      <div class="mm-fields">
-        <label>{copy.latitude}<input name="lat" class="input" inputmode="decimal" placeholder="28.6139" required /></label>
-        <label>{copy.longitude}<input name="lng" class="input" inputmode="decimal" placeholder="77.2090" required /></label>
-        <label>{copy.color}<select name="color" class="input">{(Object.keys(COLORS) as Array<keyof typeof COLORS>).map((color) => <option value={color}>{copy[color]}</option>)}<option value="custom">{copy.custom}</option></select></label>
-        <label>{copy.icon}<select name="icon" class="input"><option value="number">{copy.numbered}</option><option value="pin">{copy.standard}</option><option value="circle">{copy.circle}</option></select></label>
-      </div>
-      <label id="mm-custom-color" hidden>{copy.customColor}<input name="customColor" class="input" type="color" value="#e63946" /></label>
-      <p id="mm-marker-error" role="alert"></p>
-      <div class="mm-actions"><button class="btn-sm" type="submit">{copy.saveLocation}</button><button class="btn-ghost-sm" type="button" data-close>{copy.cancel}</button></div>
-    </form>
-  </dialog>
 
   <dialog id="mm-import-dialog" class="mm-dialog mm-import" aria-labelledby="mm-import-heading">
     <div class="mm-stack">

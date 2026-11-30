@@ -74,7 +74,7 @@
   "verifyText": "This check keeps automated requests from using the map service.",
   "loading": "Loading the map editor…",
   "noScript": "Enable JavaScript to use the map editor and interactive preview.",
-  "pick": "Choose a spot on the map, or use Enter Coordinates.",
+  "pick": "Click anywhere on the map to place your pin.",
   "show": "Show",
   "showLocation": "Show {title} on the map",
   "edit": "Edit",
@@ -169,5 +169,8 @@
   "orange": "Orange",
   "purple": "Purple",
   "yellow": "Yellow",
-  "black": "Black"
+  "black": "Black",
+  "dragPin": "Drag the selected pin on the map or edit its coordinates to adjust this location.",
+  "copyCoordinates": "Copy Coordinates",
+  "copiedCoordinates": "Coordinates copied."
 }

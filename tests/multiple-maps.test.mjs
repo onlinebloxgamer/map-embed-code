@@ -593,6 +593,185 @@ test('editor and viewer work in a browser, including mobile layout and a cross-o
   assert.match(await shared.locator('#embed-code-output').textContent(), /<iframe[\s\S]*maps\.google\.com/);
 });
 
+// Independent Mercator calculation checks geographical placement, not just matching form text.
+function displacedCoordinates(lat, lng, dx, dy, zoom) {
+  const world = 512 * 2 ** zoom;
+  const y = (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 + dy / world;
+  return { lat: Math.atan(Math.sinh(Math.PI * (1 - 2 * y))) * 180 / Math.PI, lng: lng + dx / world * 360 };
+}
+
+for (const mobile of [false, true]) test(`pin drafts support ${mobile ? 'mobile touch' : 'desktop mouse'} placement, dragging, cancellation and saving without geocoding`, async () => {
+  const context = await (await browserForMaps()).newContext({
+    viewport: mobile ? { width: 390, height: 844 } : { width: 1360, height: 1000 },
+    isMobile: mobile, hasTouch: mobile, permissions: ['clipboard-read', 'clipboard-write'],
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(10000);
+  const geocodeCalls = [];
+  page.on('request', (req) => { if (/geocode|photon|\/reverse/.test(req.url())) geocodeCalls.push(req.url()); });
+  await page.route('**/api/map-tool/config', (route) => route.fulfill({ json: { markerLimit: 20, turnstileSiteKey: 'fixture-site-key', geocoding: true } }));
+  await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js?*', (route) => route.fulfill({
+    contentType: 'application/javascript', body: 'window.turnstile = { render(_el, opts) { setTimeout(() => opts.callback(opts.action), 50); return "fixture"; }, remove() {} };',
+  }));
+  await page.route(/https:\/\/(fonts\.|www\.googletagmanager|www\.google-analytics)/, (route) => route.abort());
+  await mockTiles(page);
+  const form = page.locator('#mm-marker-dialog');
+  const canvas = page.locator('#mm-canvas canvas');
+  const draftPin = page.locator('.mm-draft-marker');
+  const list = page.locator('#mm-locations');
+  const click = async (locator) => mobile ? locator.tap() : locator.click();
+  const coords = async () => ({ lat: Number(await form.getByLabel('Latitude').inputValue()), lng: Number(await form.getByLabel('Longitude').inputValue()) });
+  const cdp = mobile ? await context.newCDPSession(page) : undefined;
+  async function drag(locator, dx, dy) {
+    await locator.scrollIntoViewIfNeeded();
+    const box = await locator.boundingBox();
+    // Start pans on empty map space, away from the saved pin at the center.
+    const x = box.x + box.width / 2 - (locator === canvas ? 90 : 0);
+    const y = box.y + box.height / 2 - (locator === canvas ? 70 : 0);
+    if (mobile) {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+      for (let step = 1; step <= 10; step++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + dx * step / 10, y: y + dy * step / 10 }] });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    } else {
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + dx, y + dy, { steps: 10 });
+      await page.mouse.up();
+    }
+  }
+  try {
+    await page.goto(new URL(tool, base).href);
+    await canvas.waitFor();
+    await click(page.locator('#mm-coordinates'));
+    await form.getByLabel('Location title').fill('Delhi anchor');
+    await form.getByLabel('Latitude').fill('28.6139');
+    await form.getByLabel('Longitude').fill('77.2090');
+    await draftPin.waitFor();
+    await click(form.getByRole('button', { name: 'Save Location' }));
+    const originalList = await list.textContent();
+
+    // A pan must not place a marker, and both explicit cancellation and Escape work.
+    await click(page.locator('#mm-map-pick'));
+    assert.equal(await canvas.evaluate((el) => getComputedStyle(el).cursor), 'crosshair');
+    await drag(canvas, 60, 30);
+    assert.ok(await form.isHidden());
+    assert.equal(await draftPin.count(), 0);
+    assert.equal(await list.textContent(), originalList);
+    await click(page.locator('#mm-cancel-pick'));
+    await click(page.locator('#mm-fit'));
+    await click(page.locator('#mm-map-pick'));
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#mm-map-pick').getAttribute('aria-pressed'), 'false');
+
+    await click(page.locator('#mm-map-pick'));
+    await click(page.getByRole('button', { name: 'Open Delhi anchor', exact: true }));
+    await page.locator('.maplibregl-popup-content').waitFor();
+    await click(page.locator('.maplibregl-popup-content strong'));
+    await click(page.locator('.maplibregl-popup-close-button'));
+    assert.ok(await form.isHidden());
+    await click(page.getByRole('button', { name: 'Zoom in', exact: true }));
+    await page.waitForTimeout(500); // Let the navigation control's camera animation finish.
+    assert.ok(await form.isHidden());
+
+    await canvas.scrollIntoViewIfNeeded();
+    const box = await canvas.boundingBox();
+    const x = Math.round(box.x + box.width / 2 + 65), y = Math.round(box.y + box.height / 2 + 40);
+    if (mobile) await page.touchscreen.tap(x, y);
+    else await page.mouse.click(x, y);
+    await form.waitFor();
+    const placed = await coords();
+    const expected = displacedCoordinates(28.6139, 77.209, x - box.x - box.width / 2, y - box.y - box.height / 2, 13);
+    assert.ok(Math.abs(placed.lat - expected.lat) < 0.000002, JSON.stringify({ placed, expected }));
+    assert.ok(Math.abs(placed.lng - expected.lng) < 0.000002, JSON.stringify({ placed, expected }));
+    for (const name of ['Latitude', 'Longitude']) assert.match(await form.getByLabel(name).inputValue(), /^-?\d+\.\d{6}$/);
+    assert.equal(await draftPin.locator('.mm-pin').textContent(), '2');
+    assert.equal(await list.textContent(), originalList);
+    await form.getByLabel('Location title').fill('Selected place');
+    await form.getByLabel('Description').fill('Keep this description');
+    await form.getByLabel('Address').fill('Optional address');
+    await form.locator('select[name=color]').selectOption('purple');
+    await form.getByLabel('Marker icon').selectOption('circle');
+    await page.locator('#mm-live-preview').screenshot({ path: `.wrangler/pin-placement-${mobile ? 'mobile' : 'desktop'}.png`, animations: 'disabled' });
+    await drag(draftPin, 45, 25);
+    const dragged = await coords();
+    const expectedDrag = displacedCoordinates(placed.lat, placed.lng, 45, 25, 13);
+    // MapLibre rounds DOM marker positions to screen pixels before a drag starts.
+    const pixelDegrees = 360 / (512 * 2 ** 13);
+    assert.ok(Math.abs(dragged.lat - expectedDrag.lat) < pixelDegrees, JSON.stringify({ dragged, expectedDrag }));
+    assert.ok(Math.abs(dragged.lng - expectedDrag.lng) < pixelDegrees, JSON.stringify({ dragged, expectedDrag }));
+    assert.equal(await form.getByLabel('Location title').inputValue(), 'Selected place');
+    assert.equal(await form.getByLabel('Description').inputValue(), 'Keep this description');
+    assert.equal(await draftPin.locator('.mm-pin--circle').evaluate((el) => getComputedStyle(el).backgroundColor), 'rgb(117, 64, 160)');
+    assert.equal(await list.textContent(), originalList);
+    await form.getByLabel('Latitude').fill('91');
+    await click(form.getByRole('button', { name: 'Save Location' }));
+    assert.ok(await form.isVisible());
+    assert.equal(await draftPin.count(), 0);
+    await form.getByLabel('Latitude').fill('28.614000');
+    await form.getByLabel('Longitude').fill('181');
+    await click(form.getByRole('button', { name: 'Save Location' }));
+    assert.ok(await form.isVisible());
+    await form.getByLabel('Longitude').fill('77.210000');
+    await draftPin.waitFor();
+    const pinBox = await draftPin.boundingBox(), mapBox = await canvas.boundingBox();
+    assert.ok(Math.abs(pinBox.x + pinBox.width / 2 - mapBox.x - mapBox.width / 2) < 1);
+    assert.ok(Math.abs(pinBox.y + pinBox.height / 2 - mapBox.y - mapBox.height / 2) < 1);
+    await click(form.getByRole('button', { name: 'Copy Coordinates' }));
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), '28.614000, 77.210000');
+    await click(form.getByRole('button', { name: 'Cancel', exact: true }));
+    assert.equal(await draftPin.count(), 0);
+    assert.equal(await list.textContent(), originalList);
+
+    // A second visual placement saves the final dragged coordinates with no address required.
+    await click(page.locator('#mm-map-pick'));
+    await canvas.click({ position: { x: 100, y: 100 } });
+    await form.getByLabel('Location title').fill('Saved visual pin');
+    await form.getByLabel('Description').fill('Saved description');
+    await form.locator('select[name=color]').selectOption('blue');
+    await drag(draftPin, 30, 20);
+    const finalCoords = await coords();
+    await click(form.getByRole('button', { name: 'Save Location' }));
+    assert.equal(await list.locator('li').count(), 2);
+    await click(page.getByRole('button', { name: 'Edit Saved visual pin', exact: true }));
+    await drag(draftPin, -30, -20);
+    await page.keyboard.press('Escape');
+    await click(page.getByRole('button', { name: 'Edit Saved visual pin', exact: true }));
+    assert.deepEqual(await coords(), finalCoords);
+    await click(form.getByRole('button', { name: 'Cancel', exact: true }));
+    await click(page.locator('#mm-save'));
+    await page.getByText(/Map saved/).waitFor();
+    const url = await page.locator('#mm-share-url').inputValue();
+    const id = new URL(url).pathname.split('/').pop();
+    const { configuration } = await (await request(`/api/maps/${id}`)).json();
+    assert.deepEqual(configuration.markers[0], { title: 'Delhi anchor', lat: 28.6139, lng: 77.209, color: 'red', icon: 'number', address: '', description: '', website: '' });
+    assert.deepEqual(configuration.markers[1], { title: 'Saved visual pin', ...finalCoords, color: 'blue', icon: 'number', address: '', description: 'Saved description', website: '' });
+    assert.match(await page.locator('#mm-embed-code').inputValue(), new RegExp(`/embed/${id}`));
+    if (!mobile) {
+      await click(page.locator('#mm-csv'));
+      const importer = page.locator('#mm-import-dialog');
+      await importer.locator('input[type=file]').setInputFiles({
+        name: 'limit.csv', mimeType: 'text/csv',
+        buffer: Buffer.from('title,lat,lon\n' + Array.from({ length: 18 }, (_, i) => `Pin ${i},28.6,77.2`).join('\n')),
+      });
+      await importer.getByRole('button', { name: 'Preview Locations' }).click();
+      await importer.getByRole('button', { name: 'Add Locations', exact: true }).click();
+      await importer.getByText(/18 added/).waitFor();
+      await importer.getByRole('button', { name: 'Close', exact: true }).click();
+      assert.equal(await page.locator('#mm-count').textContent(), '20 / 20');
+      await click(page.locator('#mm-map-pick'));
+      assert.equal(await page.locator('#mm-map-pick').getAttribute('aria-pressed'), 'false');
+      await click(page.locator('#mm-coordinates'));
+      assert.ok(await form.isHidden());
+      assert.equal(await draftPin.count(), 0);
+      assert.match(await page.locator('#mm-edit-status').textContent(), /up to 20 locations/);
+    }
+    assert.deepEqual(geocodeCalls, []);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), mobile ? 390 : 1360);
+    await page.goto(new URL(`/embed/${id}`, base).href);
+    await page.getByRole('button', { name: 'Open Saved visual pin', exact: true }).waitFor();
+  } finally { await context.close(); }
+});
+
 test('saved Delhi map fits four distinct clickable badges in the share page and iframes', async () => {
   const id = 'bf42a30a15a684b5ea0a729318b6aefa';
   const locations = [

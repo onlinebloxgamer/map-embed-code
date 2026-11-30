@@ -19,6 +19,7 @@ const emptyStyle: StyleSpecification = { version: 8, sources: {}, layers: [] };
 interface MapActions {
   add?: (lat: number, lng: number) => void;
   move?: (index: number, lat: number, lng: number) => void;
+  moveDraft?: (lat: number, lng: number) => void;
   tileStatus?: (available: boolean) => void;
   savedView?: boolean;
   copy?: MapEditorCopy;
@@ -102,6 +103,9 @@ export function mountMap(element: HTMLElement, initialMarkers: Marker[], initial
   let basemap = true;
   let styleTimeout: number | undefined;
   let dragging = false;
+  let draft: MapPin | undefined;
+  let draftActive = false;
+  let draftIndex: number | undefined;
   let initialFitPending = Boolean(actions.savedView && markers.length);
   let focusedIndex: number | undefined;
   const map = new MapLibre({
@@ -229,12 +233,12 @@ export function mountMap(element: HTMLElement, initialMarkers: Marker[], initial
   function syncClusters() {
     if (actions.savedView || dragging) return;
     if (!settings.cluster || !map.getLayer(singles) || !map.isSourceLoaded(source)) {
-      pins.forEach((pin) => { pin.getElement().hidden = false; });
+      pins.forEach((pin, index) => { pin.getElement().hidden = draftActive && index === draftIndex; });
       return;
     }
     const visible = new Set(map.queryRenderedFeatures({ layers: [singles] }).map((feature) => Number(feature.properties.index)));
     pins.forEach((pin, index) => {
-      const hidden = index !== focusedIndex && !visible.has(index);
+      const hidden = (draftActive && index === draftIndex) || (index !== focusedIndex && !visible.has(index));
       pin.getElement().hidden = hidden;
       if (hidden && pin.getPopup()?.isOpen()) pin.togglePopup();
     });
@@ -314,9 +318,25 @@ export function mountMap(element: HTMLElement, initialMarkers: Marker[], initial
     map.on('idle', syncClusterCounts);
     map.on('moveend', syncClusterCounts);
   }
+  // Track the whole gesture, including touch/pinch, so its final click cannot place a pin.
+  const pointers = new Map<number, { x: number; y: number }>();
+  let gestureMoved = false;
+  element.addEventListener('pointerdown', (event) => {
+    if (!pointers.size) gestureMoved = false;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size > 1) gestureMoved = true;
+  }, true);
+  const trackPointer = (event: PointerEvent) => {
+    const start = pointers.get(event.pointerId);
+    if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 4) gestureMoved = true;
+  };
+  element.addEventListener('pointermove', trackPointer, true);
+  window.addEventListener('pointerup', (event) => { trackPointer(event); pointers.delete(event.pointerId); }, true);
+  window.addEventListener('pointercancel', (event) => { gestureMoved = true; pointers.delete(event.pointerId); }, true);
   map.on('click', (event) => {
+    if (gestureMoved || dragging || draftActive || map.isMoving()) return;
     if (map.getLayer(clusters) && map.queryRenderedFeatures(event.point, { layers: [clusters] }).length) return;
-    if ((event.originalEvent.target as HTMLElement | null)?.closest('.maplibregl-marker, .maplibregl-popup')) return;
+    if ((event.originalEvent.target as HTMLElement | null)?.closest('.maplibregl-marker, .maplibregl-popup, .maplibregl-control-container')) return;
     const coords = event.lngLat.wrap();
     actions.add?.(Number(coords.lat.toFixed(6)), Number(coords.lng.toFixed(6)));
   });
@@ -392,5 +412,47 @@ export function mountMap(element: HTMLElement, initialMarkers: Marker[], initial
     if (!pin.getPopup()?.isOpen()) pin.togglePopup();
   }
 
-  return { draw, fit, show };
+  function beginDraft(index?: number) {
+    draftActive = true;
+    draftIndex = index;
+    pins.forEach((pin) => { pin.setDraggable(false); pin.getPopup()?.remove(); });
+    syncClusters();
+  }
+
+  function previewDraft(marker?: Marker, reframe = false) {
+    if (!marker) { draft?.remove(); draft = undefined; return; }
+    if (!draft) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'mm-map-marker mm-draft-marker';
+      draft = new MapPin({ element: button, draggable: true, clickTolerance: 4 }).setLngLat(point(marker)).addTo(map);
+      const moved = () => {
+        const coords = draft!.getLngLat().wrap();
+        actions.moveDraft?.(Number(coords.lat.toFixed(6)), Number(coords.lng.toFixed(6)));
+      };
+      draft.on('drag', moved);
+      draft.on('dragend', moved);
+    }
+    const button = draft.getElement();
+    button.setAttribute('aria-label', actions.copy?.dragPin ?? 'Drag to adjust this location');
+    button.title = marker.title;
+    const shape = document.createElement('span');
+    shape.className = `mm-pin mm-pin--${marker.icon}`;
+    shape.style.backgroundColor = markerColor(marker.color);
+    if (marker.icon === 'number') shape.textContent = String((draftIndex ?? markers.length) + 1);
+    button.replaceChildren(shape);
+    draft.setLngLat(point(marker)).setOffset(badgeOffset(marker));
+    if (reframe) map.jumpTo({ center: point(marker), zoom: Math.max(map.getZoom(), 12) });
+  }
+
+  function endDraft() {
+    draft?.remove();
+    draft = undefined;
+    draftActive = false;
+    draftIndex = undefined;
+    pins.forEach((pin) => pin.setDraggable(Boolean(actions.move)));
+    syncClusters();
+  }
+
+  return { draw, fit, show, beginDraft, previewDraft, endDraft };
 }

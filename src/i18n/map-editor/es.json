@@ -74,7 +74,7 @@
   "verifyText": "Esta comprobación evita las solicitudes automatizadas al servicio de mapas.",
   "loading": "Cargando el editor de mapas…",
   "noScript": "Activa JavaScript para usar el editor y la vista previa interactiva.",
-  "pick": "Elige un punto en el mapa o selecciona Introducir coordenadas.",
+  "pick": "Haz clic en cualquier lugar del mapa para colocar tu marcador.",
   "show": "Mostrar",
   "showLocation": "Mostrar {title} en el mapa",
   "edit": "Editar",
@@ -169,5 +169,8 @@
   "orange": "Naranja",
   "purple": "Morado",
   "yellow": "Amarillo",
-  "black": "Negro"
+  "black": "Negro",
+  "dragPin": "Arrastra el marcador seleccionado en el mapa o edita sus coordenadas para ajustar esta ubicación.",
+  "copyCoordinates": "Copiar coordenadas",
+  "copiedCoordinates": "Coordenadas copiadas."
 }

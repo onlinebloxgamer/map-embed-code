@@ -35,6 +35,7 @@ export async function startEditor() {
   const editorStatus = byId('edit-status');
   const markerDialog = byId<HTMLDialogElement>('marker-dialog');
   const markerForm = byId<HTMLFormElement>('marker-form');
+  const markerField = (name: string) => markerForm.elements.namedItem(name) as HTMLInputElement;
   const colorSelect = markerForm.elements.namedItem('color') as HTMLSelectElement;
   const customColor = markerForm.elements.namedItem('customColor') as HTMLInputElement;
   const locations = byId<HTMLOListElement>('locations');
@@ -54,11 +55,17 @@ export async function startEditor() {
   let picking = false;
   let ownership: { id: string; token: string } | undefined;
   let busy = false;
+  let markerOpener: HTMLElement | null = null;
 
   function setPicking(value: boolean) {
+    if (value && markers.length >= config.markerLimit) {
+      editorStatus.textContent = formatMapMessage(copy.limit, { count: config.markerLimit });
+      return;
+    }
     picking = value;
     mapButton.setAttribute('aria-pressed', String(value));
     camera.classList.toggle('mm-picking', value);
+    byId('pick-instruction').hidden = !value;
     if (value) editorStatus.textContent = copy.pick;
     else if (editorStatus.textContent === copy.pick) editorStatus.textContent = '';
   }
@@ -82,7 +89,7 @@ export async function startEditor() {
       title.textContent = marker.title;
       heading.append(count, title);
       const address = document.createElement('p');
-      address.textContent = marker.address || `${marker.lat.toFixed(5)}, ${marker.lng.toFixed(5)}`;
+      address.textContent = marker.address || `${marker.lat.toFixed(6)}, ${marker.lng.toFixed(6)}`;
       const actions = document.createElement('div');
       actions.className = 'mm-actions';
       const view = makeButton(copy.show, formatMapMessage(copy.showLocation, { title: marker.title }), () => liveMap?.show(index));
@@ -139,22 +146,81 @@ export async function startEditor() {
       editorStatus.textContent = formatMapMessage(copy.limit, { count: config.markerLimit });
       return;
     }
+    setPicking(false);
+    markerOpener = document.activeElement as HTMLElement | null;
     editingIndex = index;
     markerForm.reset();
     byId('marker-heading').textContent = index === undefined ? copy.newMarker : copy.editMarker;
     byId('marker-error').textContent = '';
     for (const [key, value] of Object.entries(marker ?? {})) {
       const field = markerForm.elements.namedItem(key) as HTMLInputElement | null;
-      if (field) field.value = String(value);
+      if (field) field.value = (key === 'lat' || key === 'lng') && typeof value === 'number' ? value.toFixed(6) : String(value);
     }
     if (marker?.color?.startsWith('#')) {
       colorSelect.value = 'custom';
       customColor.value = marker.color;
     }
     byId('custom-color').hidden = colorSelect.value !== 'custom';
-    markerDialog.showModal();
-    (markerForm.elements.namedItem('title') as HTMLInputElement).focus();
+    byId('coordinate-status').textContent = '';
+    // A non-modal panel keeps the map available for dragging the unsaved marker.
+    markerDialog.show();
+    setEditing(true);
+    liveMap?.beginDraft(index);
+    updateDraft(index !== undefined);
+    markerField('title').focus({ preventScroll: true });
+    byId('marker-heading').scrollIntoView({ block: 'nearest' });
   }
+
+  function setEditing(active: boolean) {
+    for (const element of root.querySelectorAll<HTMLElement>('.mm-sidebar, .mm-settings, .mm-publish')) element.inert = active;
+    mapButton.disabled = active || !liveMap;
+    fitButton.disabled = active || !liveMap || !markers.length;
+  }
+
+  function closeMarker() {
+    markerDialog.close();
+    liveMap?.endDraft();
+    setEditing(false);
+    markerOpener?.focus({ preventScroll: true });
+  }
+
+  function updateDraft(reframe = false) {
+    if (!markerDialog.open) return;
+    const fields = new FormData(markerForm);
+    const result = markerSchema.safeParse({
+      ...Object.fromEntries(fields), title: dataText(fields, 'title') || copy.newMarker,
+      color: colorSelect.value === 'custom' ? customColor.value : colorSelect.value,
+      lat: coordinate(dataText(fields, 'lat')), lng: coordinate(dataText(fields, 'lng')),
+    });
+    liveMap?.previewDraft(result.success ? result.data : undefined, reframe);
+    byId<HTMLButtonElement>('copy-coordinates').disabled = !validCoordinates();
+  }
+
+  function validCoordinates() {
+    const lat = coordinate(markerField('lat').value);
+    const lng = coordinate(markerField('lng').value);
+    return Number.isFinite(lat) && lat >= -90 && lat <= 90 && Number.isFinite(lng) && lng >= -180 && lng <= 180;
+  }
+
+  markerForm.addEventListener('input', (event) => {
+    const name = (event.target as HTMLInputElement).name;
+    updateDraft(name === 'lat' || name === 'lng');
+  });
+  markerForm.addEventListener('change', () => updateDraft());
+  for (const name of ['lat', 'lng']) markerField(name).addEventListener('blur', () => {
+    if (validCoordinates()) {
+      markerField(name).value = coordinate(markerField(name).value).toFixed(6);
+      updateDraft();
+    }
+  });
+  byId('copy-coordinates').addEventListener('click', async () => {
+    if (!validCoordinates()) return;
+    const coords = `${coordinate(markerField('lat').value).toFixed(6)}, ${coordinate(markerField('lng').value).toFixed(6)}`;
+    try {
+      await navigator.clipboard.writeText(coords);
+      byId('coordinate-status').textContent = copy.copiedCoordinates;
+    } catch { byId('coordinate-status').textContent = `${copy.copyFallback} ${coords}`; }
+  });
 
   colorSelect.addEventListener('change', () => { byId('custom-color').hidden = colorSelect.value !== 'custom'; });
   markerForm.addEventListener('submit', (event) => {
@@ -171,7 +237,7 @@ export async function startEditor() {
       byId('marker-error').textContent = copy.invalidMarker;
       return;
     }
-    markerDialog.close();
+    closeMarker();
     if (editingIndex === undefined) add([result.data]);
     else {
       const pointMoved = markers[editingIndex].lat !== result.data.lat || markers[editingIndex].lng !== result.data.lng;
@@ -182,7 +248,16 @@ export async function startEditor() {
   });
 
   root.querySelectorAll<HTMLButtonElement>('[data-close]').forEach((button) => {
-    button.addEventListener('click', () => button.closest('dialog')?.close());
+    button.addEventListener('click', () => {
+      if (button.closest('dialog') === markerDialog) closeMarker();
+      else button.closest('dialog')?.close();
+    });
+  });
+  byId('cancel-pick').addEventListener('click', () => { setPicking(false); mapButton.focus(); });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (markerDialog.open) { event.preventDefault(); closeMarker(); }
+    else if (picking) { setPicking(false); mapButton.focus(); }
   });
   byId('coordinates').addEventListener('click', () => openMarker());
   exampleButton.addEventListener('click', loadExample);
@@ -232,6 +307,8 @@ export async function startEditor() {
   }
 
   function reset() {
+    setPicking(false);
+    if (markerDialog.open) closeMarker();
     ownership = undefined;
     markers = [];
     settings = settingsSchema.parse({});
@@ -361,9 +438,14 @@ export async function startEditor() {
         openMarker({ lat, lng });
       },
       move(index, lat, lng) {
-        markers = markers.map((marker, row) => row === index ? { ...marker, lat, lng, address: '' } : marker);
+        markers = markers.map((marker, row) => row === index ? { ...marker, lat, lng } : marker);
         render();
         editorStatus.textContent = formatMapMessage(copy.moved, { title: markers[index].title });
+      },
+      moveDraft(lat, lng) {
+        markerField('lat').value = lat.toFixed(6);
+        markerField('lng').value = lng.toFixed(6);
+        byId<HTMLButtonElement>('copy-coordinates').disabled = false;
       },
       tileStatus(available) {
         const text = available ? instructions : unavailable;
@@ -373,6 +455,7 @@ export async function startEditor() {
     mapButton.disabled = false;
     mapNote.textContent = instructions;
     render();
+    if (markerDialog.open) { liveMap.beginDraft(editingIndex); updateDraft(true); setEditing(true); }
   } catch { byId('map-note').textContent = copy.previewFailed; }
 }
 

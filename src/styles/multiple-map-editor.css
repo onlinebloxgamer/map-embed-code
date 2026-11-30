@@ -56,7 +56,11 @@
 .mm-map-heading { padding: .8rem .9rem; }
 .mm-map-wrap { border-block: 1px solid var(--mm-border); }
 .mm-editor-canvas { height: clamp(22rem, 53vh, 34rem); }
-.mm-editor-canvas.mm-picking { cursor: crosshair; }
+.mm-editor-canvas.mm-picking, .mm-editor-canvas.mm-picking .maplibregl-canvas-container, .mm-editor-canvas.mm-picking canvas { cursor: crosshair; }
+.mm-pick-instruction { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .6rem .9rem; background: var(--color-map-green-soft); }
+.mm-editor-canvas .mm-draft-marker { z-index: 2; cursor: grab; padding: 8px; touch-action: none; }
+.mm-editor-canvas .mm-draft-marker:active { cursor: grabbing; }
+.mm-draft-marker .mm-pin { outline: 2px dashed var(--color-map-green-deep); outline-offset: 3px; }
 .mm-map-note { padding: .5rem .9rem; background: #fafcfb; }
 .mm-settings, .mm-publish { padding: 1.15rem; }
 .mm-settings summary { font-size: 1.1rem; font-weight: 600; cursor: pointer; }
@@ -69,6 +73,7 @@
 #mm-embed-code { font-family: var(--font-mono); font-size: .86rem; }
 .mm-dialog { color: var(--color-ink); background: #fff; border: 1px solid var(--mm-border); border-radius: 1rem; box-shadow: 0 1rem 5rem #18302042; width: min(34rem, calc(100% - 1.25rem)); max-height: calc(100% - 1.25rem); margin: auto; padding: 1.25rem; }
 .mm-dialog::backdrop { background: #13251fa1; }
+.mm-marker-panel { position: static; width: 100%; max-height: none; margin: 0; border: 0; border-top: 1px solid var(--mm-border); border-radius: 0; box-shadow: none; scroll-margin-top: 4.5rem; }
 .mm-import { width: min(42rem, calc(100% - 1.25rem)); }
 .mm-import code { white-space: normal; overflow-wrap: anywhere; }
 .mm-danger, #mm-marker-error { color: var(--color-error-deep); }

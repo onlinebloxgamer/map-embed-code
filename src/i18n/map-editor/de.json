@@ -74,7 +74,7 @@
   "verifyText": "Diese Prüfung schützt den Kartendienst vor automatisierten Anfragen.",
   "loading": "Karteneditor wird geladen…",
   "noScript": "Aktiviere JavaScript für den Karteneditor und die interaktive Vorschau.",
-  "pick": "Wähle einen Punkt auf der Karte oder nutze Koordinaten eingeben.",
+  "pick": "Klicke auf eine beliebige Stelle auf der Karte, um deinen Pin zu setzen.",
   "show": "Anzeigen",
   "showLocation": "{title} auf der Karte anzeigen",
   "edit": "Bearbeiten",
@@ -169,5 +169,8 @@
   "orange": "Orange",
   "purple": "Violett",
   "yellow": "Gelb",
-  "black": "Schwarz"
+  "black": "Schwarz",
+  "dragPin": "Ziehe den ausgewählten Pin auf der Karte oder bearbeite seine Koordinaten, um diesen Standort anzupassen.",
+  "copyCoordinates": "Koordinaten kopieren",
+  "copiedCoordinates": "Koordinaten kopiert."
 }
