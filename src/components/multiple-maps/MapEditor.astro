@@ -13,7 +13,7 @@ const copy = editorCopy[lang];
     <div class="mm-sidebar card">
       <div class="mm-panel-heading"><h2>{copy.locations}</h2><span id="mm-count">0 / 20</span></div>
       <form id="mm-search" class="mm-stack" role="search">
-        <label for="mm-query">{copy.search}</label>
+        <label for="mm-query">{copy.searchByAddress}</label>
         <div class="mm-input-row">
           <input class="input" id="mm-query" type="search" placeholder={copy.searchPlaceholder} autocomplete="off" minlength="3" maxlength="300" required />
           <button class="btn-sm" type="submit">{copy.addLocation}</button>
@@ -24,6 +24,11 @@ const copy = editorCopy[lang];
           part === '{photon}' ? <a href="https://github.com/komoot/photon">Photon</a> :
           part === '{osm}' ? <a href="https://www.openstreetmap.org/copyright">{copy.osm}</a> : part)}</small>
       </form>
+      <div class="mm-manual-entry" aria-labelledby="mm-manual-heading">
+        <h3 id="mm-manual-heading">{copy.chooseManually}</h3>
+        <button type="button" id="mm-manual-pick" class="btn-primary" aria-pressed="false" aria-controls="mm-live-preview" aria-describedby="mm-manual-help" disabled>{copy.pickLocation}</button>
+        <p id="mm-manual-help" class="mm-secondary-text">{copy.manualHelp}</p>
+      </div>
       <div class="mm-actions mm-entry-actions">
         <button type="button" id="mm-coordinates" class="btn-ghost-sm">{copy.coordinates}</button>
         <button type="button" id="mm-csv" class="btn-ghost-sm">{copy.csv}</button>
@@ -39,7 +44,8 @@ const copy = editorCopy[lang];
         <h2 id="mm-live-heading">{copy.liveMap}</h2>
         <div class="mm-actions">
           <button type="button" class="btn-ghost-sm" id="mm-fit" disabled>{copy.fitAll}</button>
-          <button type="button" class="btn-ghost-sm" id="mm-map-pick" aria-pressed="false">{copy.dropPin}</button>
+          <button type="button" class="btn-ghost-sm" id="mm-map-pick" aria-pressed="false" disabled>{copy.dropPin}</button>
+          <button type="button" class="btn-ghost-sm" id="mm-expand" aria-expanded="false" aria-controls="mm-live-preview" disabled>{copy.expandMap}</button>
         </div>
       </div>
       <div id="mm-pick-instruction" class="mm-pick-instruction" hidden><p role="status">{copy.pick}</p><button type="button" class="btn-ghost-sm" id="mm-cancel-pick">{copy.cancel}</button></div>
@@ -48,15 +54,14 @@ const copy = editorCopy[lang];
       <dialog id="mm-marker-dialog" class="mm-dialog mm-marker-panel" aria-labelledby="mm-marker-heading">
         <form id="mm-marker-form" class="mm-stack">
           <h2 id="mm-marker-heading">{copy.newMarker}</h2>
-          <p class="mm-secondary-text">{copy.dragPin}</p>
           <label>{copy.locationTitle}<input name="title" class="input" maxlength="120" required /></label>
-          <div class="mm-fields">
+          <div class="mm-fields mm-coordinate-fields">
             <label>{copy.latitude}<input name="lat" class="input" type="number" min="-90" max="90" step="any" inputmode="decimal" placeholder="28.613900" required /></label>
             <label>{copy.longitude}<input name="lng" class="input" type="number" min="-180" max="180" step="any" inputmode="decimal" placeholder="77.209000" required /></label>
           </div>
           <div class="mm-actions"><button type="button" class="btn-ghost-sm" id="mm-copy-coordinates" disabled>{copy.copyCoordinates}</button><span id="mm-coordinate-status" class="mm-secondary-text" role="status"></span></div>
-          <label>{copy.address} <span>{copy.optional}</span><input name="address" class="input" maxlength="300" /></label>
           <label>{copy.description} <span>{copy.optional}</span><textarea name="description" class="input" rows="2" maxlength="1000"></textarea></label>
+          <label>{copy.address} <span>{copy.optional}</span><input name="address" class="input" maxlength="300" /></label>
           <div class="mm-fields">
             <label>{copy.color}<select name="color" class="input">{(Object.keys(COLORS) as Array<keyof typeof COLORS>).map((color) => <option value={color}>{copy[color]}</option>)}<option value="custom">{copy.custom}</option></select></label>
             <label>{copy.icon}<select name="icon" class="input"><option value="number">{copy.numbered}</option><option value="pin">{copy.standard}</option><option value="circle">{copy.circle}</option></select></label>

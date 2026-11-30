@@ -43,6 +43,9 @@ export async function startEditor() {
   const publishForm = byId<HTMLFormElement>('publish');
   const publishStatus = byId('publish-status');
   const mapButton = byId<HTMLButtonElement>('map-pick');
+  const manualButton = byId<HTMLButtonElement>('manual-pick');
+  const pickButtons = [mapButton, manualButton];
+  const expandButton = byId<HTMLButtonElement>('expand');
   const fitButton = byId<HTMLButtonElement>('fit');
   const exampleButton = byId<HTMLButtonElement>('example');
   const preview = byId('live-preview');
@@ -56,6 +59,10 @@ export async function startEditor() {
   let ownership: { id: string; token: string } | undefined;
   let busy = false;
   let markerOpener: HTMLElement | null = null;
+  let expanded = false;
+  let basemapAvailable = true;
+  let expandedScroll = { x: 0, y: 0 };
+  const outsideInert = new Map<HTMLElement, boolean>();
 
   function setPicking(value: boolean) {
     if (value && markers.length >= config.markerLimit) {
@@ -63,11 +70,43 @@ export async function startEditor() {
       return;
     }
     picking = value;
-    mapButton.setAttribute('aria-pressed', String(value));
+    pickButtons.forEach((button) => button.setAttribute('aria-pressed', String(value)));
     camera.classList.toggle('mm-picking', value);
     byId('pick-instruction').hidden = !value;
     if (value) editorStatus.textContent = copy.pick;
     else if (editorStatus.textContent === copy.pick) editorStatus.textContent = '';
+  }
+
+  function setExpanded(value: boolean) {
+    if (expanded === value) return;
+    if (value) expandedScroll = { x: window.scrollX, y: window.scrollY };
+    expanded = value;
+    preview.classList.toggle('mm-expanded', value);
+    document.documentElement.classList.toggle('mm-map-expanded', value);
+    expandButton.textContent = value ? copy.exitExpanded : copy.expandMap;
+    expandButton.setAttribute('aria-expanded', String(value));
+    if (value) {
+      preview.setAttribute('role', 'dialog');
+      preview.setAttribute('aria-modal', 'true');
+      // Keep the mounted map and form in place; make only the surrounding page inert.
+      for (let branch = preview; branch.parentElement; branch = branch.parentElement) {
+        for (const sibling of branch.parentElement.children) {
+          if (!(sibling instanceof HTMLElement) || sibling === branch) continue;
+          outsideInert.set(sibling, sibling.inert);
+          sibling.inert = true;
+        }
+        if (branch.parentElement === document.body) break;
+      }
+    } else {
+      preview.removeAttribute('role');
+      preview.removeAttribute('aria-modal');
+      outsideInert.forEach((inert, element) => { element.inert = inert; });
+      outsideInert.clear();
+    }
+    setEditing(markerDialog.open);
+    // ResizeObserver in mountMap calls map.resize() without changing center or zoom.
+    expandButton.focus({ preventScroll: true });
+    if (!value) window.scrollTo({ left: expandedScroll.x, top: expandedScroll.y, behavior: 'instant' });
   }
 
   function render(reframe = false, focus?: { index: number; label: string }) {
@@ -172,16 +211,24 @@ export async function startEditor() {
   }
 
   function setEditing(active: boolean) {
-    for (const element of root.querySelectorAll<HTMLElement>('.mm-sidebar, .mm-settings, .mm-publish')) element.inert = active;
-    mapButton.disabled = active || !liveMap;
+    for (const element of root.querySelectorAll<HTMLElement>('.mm-sidebar, .mm-settings, .mm-publish')) element.inert = active || expanded;
+    preview.classList.toggle('mm-editing', active);
+    pickButtons.forEach((button) => { button.disabled = active || !liveMap; });
     fitButton.disabled = active || !liveMap || !markers.length;
+    if (liveMap) updateMapNote();
+  }
+
+  function updateMapNote() {
+    const note = byId('map-note');
+    const text = !basemapAvailable ? copy.basemapUnavailable : markerDialog.open ? copy.dragPin : copy.mapInstructions;
+    if (note.textContent !== text) note.textContent = text;
   }
 
   function closeMarker() {
     markerDialog.close();
     liveMap?.endDraft();
     setEditing(false);
-    markerOpener?.focus({ preventScroll: true });
+    (expanded ? mapButton : markerOpener)?.focus({ preventScroll: true });
   }
 
   function updateDraft(reframe = false) {
@@ -255,8 +302,20 @@ export async function startEditor() {
   });
   byId('cancel-pick').addEventListener('click', () => { setPicking(false); mapButton.focus(); });
   document.addEventListener('keydown', (event) => {
+    if (expanded && event.key === 'Tab') {
+      const focusable = [...preview.querySelectorAll<HTMLElement>('button, input, select, textarea, a[href], [tabindex]')]
+        .filter((element) => element.tabIndex >= 0 && !element.matches(':disabled') && element.getClientRects().length > 0);
+      const first = focusable[0];
+      const last = focusable.at(-1);
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === preview)) {
+        event.preventDefault(); last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault(); first?.focus();
+      }
+    }
     if (event.key !== 'Escape') return;
-    if (markerDialog.open) { event.preventDefault(); closeMarker(); }
+    if (expanded) { event.preventDefault(); setExpanded(false); }
+    else if (markerDialog.open) { event.preventDefault(); closeMarker(); }
     else if (picking) { setPicking(false); mapButton.focus(); }
   });
   byId('coordinates').addEventListener('click', () => openMarker());
@@ -268,8 +327,17 @@ export async function startEditor() {
     preview.scrollIntoView();
     preview.focus({ preventScroll: true });
   });
-  mapButton.disabled = true;
-  mapButton.addEventListener('click', () => setPicking(!picking));
+  pickButtons.forEach((button) => {
+    button.disabled = true;
+    button.addEventListener('click', () => {
+      setPicking(!picking);
+      if (picking) {
+        preview.scrollIntoView({ block: 'nearest' });
+        camera.querySelector('canvas')?.focus({ preventScroll: true });
+      }
+    });
+  });
+  expandButton.addEventListener('click', () => setExpanded(!expanded));
   fitButton.addEventListener('click', () => liveMap?.fit());
 
   function writeSettings() {
@@ -427,9 +495,6 @@ export async function startEditor() {
   }
   try {
     const { mountMap } = await import('./maplibre');
-    const mapNote = byId('map-note');
-    const instructions = copy.mapInstructions;
-    const unavailable = copy.basemapUnavailable;
     liveMap = mountMap(camera, markers, settings, {
       copy,
       add(lat, lng) {
@@ -448,12 +513,13 @@ export async function startEditor() {
         byId<HTMLButtonElement>('copy-coordinates').disabled = false;
       },
       tileStatus(available) {
-        const text = available ? instructions : unavailable;
-        if (mapNote.textContent !== text) mapNote.textContent = text;
+        basemapAvailable = available;
+        updateMapNote();
       },
     });
-    mapButton.disabled = false;
-    mapNote.textContent = instructions;
+    pickButtons.forEach((button) => { button.disabled = false; });
+    expandButton.disabled = false;
+    updateMapNote();
     render();
     if (markerDialog.open) { liveMap.beginDraft(editingIndex); updateDraft(true); setEditing(true); }
   } catch { byId('map-note').textContent = copy.previewFailed; }

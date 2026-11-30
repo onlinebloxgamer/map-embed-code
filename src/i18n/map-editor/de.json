@@ -1,5 +1,11 @@
 {
   "editor": "Karteneditor für mehrere Standorte",
+  "searchByAddress": "Nach Adresse suchen",
+  "chooseManually": "Standort manuell auswählen",
+  "pickLocation": "Standort auf der Karte wählen",
+  "manualHelp": "Du findest deine Adresse nicht? Wähle den genauen Standort direkt auf der Karte.",
+  "expandMap": "Karte vergrößern",
+  "exitExpanded": "Vergrößerte Ansicht schließen",
   "locations": "Deine Standorte",
   "search": "Standorte suchen",
   "searchPlaceholder": "Adresse, Stadt oder Ort",

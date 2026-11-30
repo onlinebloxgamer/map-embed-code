@@ -416,12 +416,12 @@ test('editor and viewer work in a browser, including mobile layout and a cross-o
   await editor.getByRole('button', { name: 'Save Location' }).click();
   await page.getByRole('button', { name: 'Move Map click pin up' }).click();
   await page.getByRole('button', { name: 'Delete Map click pin' }).click();
-  await page.getByLabel('Search locations').fill('Brooklyn Museum');
+  await page.getByLabel('Search by Address').fill('Brooklyn Museum');
   await page.getByRole('button', { name: 'Add Location', exact: true }).click();
   await page.getByRole('button', { name: 'Add Brooklyn Museum, 200 Eastern Parkway, Brooklyn, NY' }).click();
-  await page.getByLabel('Search locations').fill('Brooklyn Mu');
+  await page.getByLabel('Search by Address').fill('Brooklyn Mu');
   await page.getByRole('button', { name: 'Add Brooklyn Museum, 200 Eastern Parkway, Brooklyn, NY' }).waitFor();
-  await page.getByLabel('Search locations').press('Escape');
+  await page.getByLabel('Search by Address').press('Escape');
   await page.getByRole('button', { name: 'Import CSV' }).click();
   const importer = page.locator('#mm-import-dialog');
   await importer.locator('input[type=file]').setInputFiles({
@@ -769,6 +769,135 @@ for (const mobile of [false, true]) test(`pin drafts support ${mobile ? 'mobile 
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), mobile ? 390 : 1360);
     await page.goto(new URL(`/embed/${id}`, base).href);
     await page.getByRole('button', { name: 'Open Saved visual pin', exact: true }).waitFor();
+  } finally { await context.close(); }
+});
+
+for (const mobile of [false, true]) test(`manual entry and expanded map preserve the camera and draft on ${mobile ? 'mobile' : 'desktop'}`, async () => {
+  const context = await (await browserForMaps()).newContext({
+    viewport: mobile ? { width: 390, height: 844 } : { width: 1360, height: 1000 }, isMobile: mobile, hasTouch: mobile,
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(10000);
+  const requests = [];
+  page.on('request', (req) => { if (/geocode|photon|\/reverse/.test(req.url())) requests.push(req.url()); });
+  await page.route('**/api/map-tool/config', (route) => route.fulfill({ json: { markerLimit: 20, turnstileSiteKey: '', geocoding: false } }));
+  await page.route(/https:\/\/(fonts\.|www\.googletagmanager|www\.google-analytics)/, (route) => route.abort());
+  await mockTiles(page);
+  const preview = page.locator('#mm-live-preview');
+  const canvas = page.locator('#mm-canvas canvas');
+  const form = page.locator('#mm-marker-dialog');
+  const primary = page.getByRole('button', { name: 'Pick a Location on Map', exact: true });
+  const toolbar = page.locator('#mm-map-pick');
+  const expand = page.locator('#mm-expand');
+  const click = async (locator) => mobile ? locator.tap() : locator.click();
+  async function markerPositions() {
+    await page.waitForFunction(() => {
+      const map = document.querySelector('#mm-canvas'), canvas = map.querySelector('canvas');
+      return canvas.width === Math.floor(map.clientWidth * devicePixelRatio) && canvas.height === Math.floor(map.clientHeight * devicePixelRatio);
+    });
+    return canvas.evaluate(async (el) => {
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const rect = el.getBoundingClientRect();
+      return [...document.querySelectorAll('#mm-canvas .mm-map-marker')].map((pin) => {
+        const box = pin.getBoundingClientRect();
+        return { x: box.x + box.width / 2 - rect.x - rect.width / 2, y: box.y + box.height / 2 - rect.y - rect.height / 2 };
+      });
+    });
+  }
+  function sameCamera(before, after) {
+    assert.equal(before.length, after.length);
+    before.forEach((pin, index) => {
+      assert.ok(Math.abs(pin.x - after[index].x) <= 1 && Math.abs(pin.y - after[index].y) <= 1, JSON.stringify({ before, after }));
+    });
+  }
+  try {
+    await page.goto(new URL(`${tool}?example=nyc`, base).href);
+    await page.getByRole('button', { name: 'Open Central Park', exact: true }).waitFor();
+    await page.locator('#mm-manual-help').getByText("Can't find your address? Choose the exact location directly on the map.", { exact: true }).waitFor();
+    const searchBox = await page.locator('#mm-search').boundingBox(), primaryBox = await primary.boundingBox();
+    assert.ok(primaryBox.y >= searchBox.y + searchBox.height);
+    assert.equal(await primary.evaluate((el) => getComputedStyle(el).backgroundColor), 'rgb(47, 125, 74)');
+    await page.locator('.mm-workspace').screenshot({ path: `.wrangler/manual-selection-${mobile ? 'mobile' : 'desktop'}.png`, animations: 'disabled' });
+    await page.evaluate(() => { window.originalMapCanvas = document.querySelector('#mm-canvas canvas'); });
+    const originalList = await page.locator('#mm-locations').textContent();
+    await click(primary);
+    assert.equal(await primary.getAttribute('aria-pressed'), 'true');
+    assert.equal(await toolbar.getAttribute('aria-pressed'), 'true');
+    await click(page.locator('#mm-cancel-pick'));
+    assert.equal(await primary.getAttribute('aria-pressed'), 'false');
+    const before = await markerPositions();
+    await click(expand);
+    assert.equal(await expand.textContent(), 'Exit Expanded View');
+    assert.equal(await preview.getAttribute('aria-modal'), 'true');
+    assert.equal(await page.locator('.mm-sidebar').evaluate((el) => el.inert), true);
+    sameCamera(before, await markerPositions());
+    const viewport = page.viewportSize(), expandedCanvas = await canvas.boundingBox();
+    assert.ok(expandedCanvas.height > viewport.height * .6, JSON.stringify({ expandedCanvas, viewport }));
+    await page.setViewportSize(mobile ? { width: 844, height: 390 } : { width: 1024, height: 768 });
+    sameCamera(before, await markerPositions());
+    await page.setViewportSize(viewport);
+    sameCamera(before, await markerPositions());
+    await preview.locator('a').last().focus();
+    await page.keyboard.press('Tab');
+    assert.ok(await preview.evaluate((el) => el.contains(document.activeElement)));
+    await page.keyboard.press('Escape');
+    sameCamera(before, await markerPositions());
+    assert.equal(await page.locator('.mm-sidebar').evaluate((el) => el.inert), false);
+    assert.equal(await expand.evaluate((el) => el === document.activeElement), true);
+
+    await click(primary);
+    await click(expand);
+    assert.equal(await toolbar.getAttribute('aria-pressed'), 'true');
+    await click(page.getByRole('button', { name: 'Zoom in', exact: true }));
+    await page.waitForTimeout(500);
+    assert.ok(await form.isHidden());
+    const box = await canvas.boundingBox();
+    const x = box.x + box.width / 2 + 60, y = box.y + box.height / 2 + 40;
+    if (mobile) await page.touchscreen.tap(x, y);
+    else await page.mouse.click(x, y);
+    await form.waitFor();
+    await form.getByLabel('Location title').fill('Precise manual pin');
+    await form.getByLabel('Description').fill('Keep this unsaved description');
+    await form.locator('select[name=color]').selectOption('purple');
+    const readCoords = async () => [await form.getByLabel('Latitude').inputValue(), await form.getByLabel('Longitude').inputValue()];
+    const coordinates = await readCoords();
+    coordinates.forEach((value) => assert.match(value, /^-?\d+\.\d{6}$/));
+    await markerPositions();
+    await preview.screenshot({ path: `.wrangler/expanded-map-${mobile ? 'mobile' : 'desktop'}.png`, animations: 'disabled' });
+    await click(expand);
+    assert.deepEqual(await readCoords(), coordinates);
+    assert.equal(await form.getByLabel('Description').inputValue(), 'Keep this unsaved description');
+    assert.ok(await form.isVisible());
+    await click(expand);
+    const draft = page.locator('.mm-draft-marker');
+    await draft.scrollIntoViewIfNeeded();
+    const pin = await draft.boundingBox(), start = { x: pin.x + pin.width / 2, y: pin.y + pin.height / 2 };
+    if (mobile) {
+      const cdp = await context.newCDPSession(page);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [start] });
+      for (let i = 1; i <= 6; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: start.x + i * 5, y: start.y + i * 3 }] });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    } else {
+      await page.mouse.move(start.x, start.y);
+      await page.mouse.down();
+      await page.mouse.move(start.x + 30, start.y + 18, { steps: 6 });
+      await page.mouse.up();
+    }
+    const dragged = await readCoords();
+    assert.notEqual(dragged[0], coordinates[0]);
+    assert.notEqual(dragged[1], coordinates[1]);
+    await page.keyboard.press('Escape');
+    assert.ok(await form.isVisible()); // Leaving expanded view never discards a draft.
+    assert.deepEqual(await readCoords(), dragged);
+    assert.equal(await page.locator('#mm-locations').textContent(), originalList);
+    assert.ok(await page.evaluate(() => window.originalMapCanvas === document.querySelector('#mm-canvas canvas')));
+    await click(form.getByRole('button', { name: 'Save Location', exact: true }));
+    await page.getByRole('button', { name: 'Edit Precise manual pin', exact: true }).waitFor();
+    assert.equal(await page.locator('#mm-locations li').count(), 4);
+    assert.equal(await page.locator('.mm-sidebar').evaluate((el) => el.inert), false);
+    assert.notEqual(await page.evaluate(() => getComputedStyle(document.documentElement).overflow), 'hidden');
+    assert.deepEqual(requests, []);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width);
   } finally { await context.close(); }
 });
 

@@ -1,5 +1,11 @@
 {
   "editor": "Editor de mapas con varias ubicaciones",
+  "searchByAddress": "Buscar por dirección",
+  "chooseManually": "Elegir ubicación manualmente",
+  "pickLocation": "Elegir una ubicación en el mapa",
+  "manualHelp": "¿No encuentras tu dirección? Elige la ubicación exacta directamente en el mapa.",
+  "expandMap": "Ampliar mapa",
+  "exitExpanded": "Salir de la vista ampliada",
   "locations": "Tus ubicaciones",
   "search": "Buscar ubicaciones",
   "searchPlaceholder": "Dirección, ciudad o lugar",
