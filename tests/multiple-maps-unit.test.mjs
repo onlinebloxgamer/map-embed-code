@@ -9,6 +9,7 @@ const { build } = wranglerRequire('esbuild');
 const result = await build({
   stdin: {
     contents: `export { photonEndpoint, boundedLimit } from './functions/_shared/photon';
+      export { onRequestGet as visitorLocation } from './functions/api/map-tool/location';
       export { csvRows, validateRow } from './src/lib/multiple-maps/imports';
       export { separateBadges } from './src/lib/multiple-maps/marker-layout';
       export { settingsSchema, STYLES } from './src/lib/multiple-maps/schema';`,
@@ -16,7 +17,33 @@ const result = await build({
   },
   bundle: true, write: false, format: 'esm', platform: 'browser', logLevel: 'silent',
 });
-const { photonEndpoint, boundedLimit, csvRows, validateRow, separateBadges, settingsSchema, STYLES } = await import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].contents).toString('base64')}`);
+const { photonEndpoint, boundedLimit, visitorLocation, csvRows, validateRow, separateBadges, settingsSchema, STYLES } = await import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].contents).toString('base64')}`);
+
+test('visitor location validates Cloudflare coordinates and never returns an IP or cacheable response', async () => {
+  const regions = [
+    ['Delhi', 'IN', '28.6139', '77.2090'], ['Mumbai', 'IN', '19.0760', '72.8777'],
+    ['London', 'GB', '51.5074', '-0.1278'], ['New York', 'US', '40.7128', '-74.0060'],
+  ];
+  for (const [city, country, latitude, longitude] of regions) {
+    const response = await visitorLocation({ request: { cf: { city, country, latitude, longitude, ip: '192.0.2.1' } } });
+    assert.deepEqual(await response.json(), { location: { city, country, lat: Number(latitude), lng: Number(longitude) } });
+    assert.match(response.headers.get('Cache-Control'), /private.*no-store/);
+    assert.equal(response.headers.get('CDN-Cache-Control'), 'no-store');
+    assert.equal(response.headers.get('Cloudflare-CDN-Cache-Control'), 'no-store');
+    assert.equal(response.headers.get('Set-Cookie'), null);
+  }
+  for (const cf of [undefined, {}, { latitude: '', longitude: '' }, { latitude: null, longitude: null },
+    { latitude: '91', longitude: '0' }, { latitude: '-91', longitude: '0' },
+    { latitude: '0', longitude: '181' }, { latitude: '0', longitude: '-181' },
+    { latitude: 'NaN', longitude: '0' }, { latitude: '0', longitude: 'Infinity' },
+    { latitude: true, longitude: false }, { latitude: '28degrees', longitude: '77' }]) {
+    const response = await visitorLocation({ request: { cf } });
+    assert.deepEqual(await response.json(), { location: null });
+    assert.match(response.headers.get('Cache-Control'), /no-store/);
+  }
+  const zero = await visitorLocation({ request: { cf: { latitude: '0', longitude: '0' } } });
+  assert.deepEqual(await zero.json(), { location: { lat: 0, lng: 0, city: null, country: null } });
+});
 
 test('Photon configuration stays on the authorized HTTPS origin and /api path', () => {
   assert.equal(photonEndpoint('https://search.example.org/').href, 'https://search.example.org/api');

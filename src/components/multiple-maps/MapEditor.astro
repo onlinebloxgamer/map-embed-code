@@ -45,7 +45,9 @@ const copy = editorCopy[lang];
         <div class="mm-actions">
           <button type="button" class="btn-ghost-sm" id="mm-fit" disabled>{copy.fitAll}</button>
           <button type="button" class="btn-ghost-sm" id="mm-map-pick" aria-pressed="false" disabled>{copy.dropPin}</button>
+          <button type="button" class="btn-ghost-sm" id="mm-locate" disabled>{copy.locateMe}</button>
           <button type="button" class="btn-ghost-sm" id="mm-expand" aria-expanded="false" aria-controls="mm-live-preview" disabled>{copy.expandMap}</button>
+          <span id="mm-locate-status" class="mm-secondary-text" role="status"></span>
         </div>
       </div>
       <div id="mm-pick-instruction" class="mm-pick-instruction" hidden><p role="status">{copy.pick}</p><button type="button" class="btn-ghost-sm" id="mm-cancel-pick">{copy.cancel}</button></div>

@@ -4,6 +4,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import '../../styles/multiple-map-canvas.css';
 import { separateBadges } from './marker-layout';
 import { markerColor, STYLES, type MapSettings, type Marker } from './schema';
+import { mapCenterSchema, type MapCenter } from './location';
 import type { MapEditorCopy } from '../../i18n/map-editor';
 import { formatMapMessage } from '../../i18n/map-messages';
 
@@ -454,5 +455,11 @@ export function mountMap(element: HTMLElement, initialMarkers: Marker[], initial
     syncClusters();
   }
 
-  return { draw, fit, show, beginDraft, previewDraft, endDraft };
+  function locate(center: MapCenter) {
+    // Viewer camera behavior is deliberately excluded from editor location controls.
+    if (actions.savedView || !mapCenterSchema.safeParse(center).success) return;
+    map.jumpTo({ center: [center.lng, Math.max(-85.051129, Math.min(85.051129, center.lat))], zoom: element.clientWidth < 600 ? 11 : 12 });
+  }
+
+  return { draw, fit, show, beginDraft, previewDraft, endDraft, locate };
 }

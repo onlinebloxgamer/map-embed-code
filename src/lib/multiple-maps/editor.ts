@@ -2,6 +2,8 @@ import { api, createGeocoder, links, reason, verify } from './client';
 import { defaultLocale, isLocale, type Locale } from '../../i18n/config';
 import { editorCopy, formatMapMessage } from '../../i18n/map-editor';
 import { setupImport } from './import-dialog';
+import { mapCenterSchema } from './location';
+import { visitorCenter } from './visitor-location';
 import { COLORS, configSchema, coordinate, DEFAULT_MARKER_LIMIT, mapSchema, markerColor, markerSchema, recoverySchema, settingsSchema, type GeocodeResult, type MapConfig, type Marker, type PublicConfig } from './schema';
 
 export const byId = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(`mm-${id}`) as T;
@@ -28,6 +30,17 @@ export async function startEditor() {
   const htmlLanguage = document.documentElement.lang;
   const lang = isLocale(htmlLanguage) ? htmlLanguage : defaultLocale;
   const copy = editorCopy[lang];
+  const visitorRequest = new AbortController();
+  let cameraIntent = 0;
+  // Capture intent before awaiting any startup requests, including recovery and search.
+  for (const event of ['pointerdown', 'keydown', 'wheel', 'input', 'change', 'click', 'submit']) {
+    root.addEventListener(event, () => { cameraIntent++; visitorRequest.abort(); }, { capture: true, passive: true });
+  }
+  const autoLocate = location.pathname.replace(/\/$/, '') === '/multiple-location-map-generator'
+    && new URLSearchParams(location.search).get('example') !== 'nyc';
+  const visitorTimeout = window.setTimeout(() => visitorRequest.abort(), 3000);
+  const initialCenter = (autoLocate ? visitorCenter(visitorRequest.signal) : Promise.resolve(null))
+    .finally(() => window.clearTimeout(visitorTimeout));
   let config: PublicConfig = configSchema.parse({ markerLimit: DEFAULT_MARKER_LIMIT, turnstileSiteKey: '', geocoding: false });
   try { config = configSchema.parse(await api('/api/map-tool/config', 'GET', undefined, undefined, AbortSignal.timeout(4000))); }
   catch { /* The local coordinate editor is available without hosted services. */ }
@@ -46,6 +59,8 @@ export async function startEditor() {
   const manualButton = byId<HTMLButtonElement>('manual-pick');
   const pickButtons = [mapButton, manualButton];
   const expandButton = byId<HTMLButtonElement>('expand');
+  const locateButton = byId<HTMLButtonElement>('locate');
+  const locateStatus = byId('locate-status');
   const fitButton = byId<HTMLButtonElement>('fit');
   const exampleButton = byId<HTMLButtonElement>('example');
   const preview = byId('live-preview');
@@ -338,6 +353,24 @@ export async function startEditor() {
     });
   });
   expandButton.addEventListener('click', () => setExpanded(!expanded));
+  locateButton.addEventListener('click', () => {
+    if (!liveMap || !navigator.geolocation) return;
+    visitorRequest.abort();
+    const intent = cameraIntent;
+    locateButton.disabled = true;
+    locateStatus.textContent = copy.locating;
+    const finish = (message: string) => {
+      locateButton.disabled = false;
+      locateStatus.textContent = intent === cameraIntent ? message : '';
+    };
+    try {
+      navigator.geolocation.getCurrentPosition(({ coords }) => {
+        const center = mapCenterSchema.safeParse({ lat: coords.latitude, lng: coords.longitude });
+        if (intent === cameraIntent && center.success) liveMap?.locate(center.data);
+        finish(center.success ? copy.located : copy.locateFailed);
+      }, () => finish(copy.locateFailed), { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 });
+    } catch { finish(copy.locateFailed); }
+  });
   fitButton.addEventListener('click', () => liveMap?.fit());
 
   function writeSettings() {
@@ -519,9 +552,14 @@ export async function startEditor() {
     });
     pickButtons.forEach((button) => { button.disabled = false; });
     expandButton.disabled = false;
+    locateButton.disabled = !navigator.geolocation;
     updateMapNote();
     render();
     if (markerDialog.open) { liveMap.beginDraft(editingIndex); updateDraft(true); setEditing(true); }
+    void initialCenter.then((center) => {
+      if (center && !visitorRequest.signal.aborted && !markers.length && !markerDialog.open && !ownership && !picking) liveMap?.locate(center);
+      visitorRequest.abort();
+    });
   } catch { byId('map-note').textContent = copy.previewFailed; }
 }
 

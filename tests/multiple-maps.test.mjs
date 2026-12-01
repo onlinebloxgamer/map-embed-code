@@ -68,7 +68,8 @@ async function provider(request) {
 
 function workerOptions(overrides = {}) {
   return convertV4MiniflareOptions({
-    modules: true, scriptPath: join(workerDir, 'index.js'), compatibilityDate: '2025-09-01', outboundService: provider,
+    // An empty object models missing edge metadata; cf: false uses Miniflare's Austin fixture.
+    modules: true, scriptPath: join(workerDir, 'index.js'), compatibilityDate: '2025-09-01', outboundService: provider, cf: {},
     serviceBindings: { ASSETS: assets }, d1Databases: { MAPS_DB: 'maps-test' },
     bindings: {
       PHOTON_BASE_URL: 'https://photon.example.org', PHOTON_ALLOW_AUTOCOMPLETE: 'true', PHOTON_ALLOW_BULK: 'true', PHOTON_REQUESTS_PER_SECOND: '10',
@@ -117,6 +118,20 @@ function request(route, method = 'GET', body, options = {}) {
   const url = new URL(route, base);
   return fetch(url, { method, headers, body: typeof body === 'string' ? body : JSON.stringify(body) });
 }
+
+test('visitor location endpoint uses per-request Cloudflare metadata and safely falls back locally', async () => {
+  const calls = outboundRequests.length;
+  for (const [city, country, latitude, longitude] of [['Delhi', 'IN', '28.6139', '77.2090'], ['London', 'GB', '51.5074', '-0.1278']]) {
+    const response = await mf.dispatchFetch(new URL('/api/map-tool/location', base), {
+      cf: { city, country, latitude, longitude }, headers: { 'CF-Connecting-IP': '192.0.2.99' },
+    });
+    assert.deepEqual(await response.json(), { location: { city, country, lat: Number(latitude), lng: Number(longitude) } });
+    assert.match(response.headers.get('Cache-Control'), /private.*no-store/);
+    assert.equal(response.headers.get('Cloudflare-CDN-Cache-Control'), 'no-store');
+  }
+  assert.deepEqual(await (await request('/api/map-tool/location')).json(), { location: null });
+  assert.equal(outboundRequests.length, calls);
+});
 
 test('map API validates input, saves to D1, keeps credentials private, and authorizes edits and deletion', async () => {
   const create = (configuration, verification = 'publish-map') => request('/api/maps', 'POST', { configuration, verification });
@@ -599,6 +614,187 @@ function displacedCoordinates(lat, lng, dx, dy, zoom) {
   const y = (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 + dy / world;
   return { lat: Math.atan(Math.sinh(Math.PI * (1 - 2 * y))) * 180 / Math.PI, lng: lng + dx / world * 360 };
 }
+
+async function locationTestPage(viewport = { width: 1360, height: 1000 }) {
+  const page = await (await browserForMaps()).newPage({ viewport });
+  page.setDefaultTimeout(10000);
+  await mockTiles(page);
+  await page.route('**/api/map-tool/config', (route) => route.fulfill({ json: { markerLimit: 20, turnstileSiteKey: '', geocoding: false } }));
+  await page.route(/https:\/\/(fonts\.|www\.googletagmanager|www\.google-analytics)/, (route) => route.abort());
+  await page.addInitScript(() => {
+    window.locationCalls = 0;
+    Object.defineProperty(navigator, 'geolocation', { value: { getCurrentPosition(success, error) {
+      window.locationCalls++;
+      window.locationSuccess = success;
+      window.locationError = error;
+    } } });
+  });
+  return page;
+}
+
+async function readyForLocation(page) {
+  await page.waitForFunction(() => document.querySelector('#mm-map-pick')?.disabled === false);
+}
+
+async function probeCamera(page, center, zoom) {
+  assert.equal(await page.locator('#mm-locations li').count(), 0);
+  assert.equal(await page.locator('.mm-map-marker').count(), 0);
+  await page.locator('#mm-map-pick').click();
+  const canvas = page.locator('#mm-canvas canvas');
+  await canvas.scrollIntoViewIfNeeded();
+  const box = await canvas.boundingBox();
+  const x = Math.round(box.x + box.width / 2 + 65), y = Math.round(box.y + box.height / 2 + 40);
+  await page.mouse.click(x, y);
+  const form = page.locator('#mm-marker-dialog');
+  await form.waitFor();
+  const actual = { lat: Number(await form.getByLabel('Latitude').inputValue()), lng: Number(await form.getByLabel('Longitude').inputValue()) };
+  const expected = displacedCoordinates(center.lat, center.lng, x - box.x - box.width / 2, y - box.y - box.height / 2, zoom);
+  assert.ok(Math.abs(actual.lat - expected.lat) < 0.000003 && Math.abs(actual.lng - expected.lng) < 0.000003, JSON.stringify({ actual, expected, zoom }));
+  return form;
+}
+
+test('visitor city positions empty maps at city zoom with no permission request, marker, or stored location', async () => {
+  for (const [lat, lng, width] of [[28.6139, 77.209, 1360], [19.076, 72.8777, 1360], [51.5074, -0.1278, 390], [40.7128, -74.006, 1360]]) {
+    const page = await locationTestPage({ width, height: 1000 });
+    const calls = [];
+    page.on('request', (req) => { if (/\/api\//.test(req.url())) calls.push(req.url()); });
+    await page.route('**/api/map-tool/location', (route) => route.fulfill({ json: { location: { lat, lng } } }));
+    try {
+      await page.goto(new URL(tool, base).href);
+      await readyForLocation(page);
+      assert.equal(await page.evaluate(() => window.locationCalls), 0);
+      assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
+      await probeCamera(page, { lat, lng }, width < 600 ? 11 : 12);
+      assert.equal(calls.filter((url) => url.endsWith('/location')).length, 1);
+      assert.ok(calls.every((url) => /\/api\/map-tool\/(location|config)$/.test(url)));
+    } finally { await page.close(); }
+  }
+});
+
+test('visitor location failures and invalid data leave the fallback map usable', async () => {
+  for (const response of [{ json: { location: null } }, { json: { location: { lat: 95, lng: 77 } } }, { status: 503, body: 'unavailable' }]) {
+    const page = await locationTestPage();
+    await page.route('**/api/map-tool/location', (route) => route.fulfill(response));
+    try {
+      await page.goto(new URL(tool, base).href);
+      await readyForLocation(page);
+      await probeCamera(page, { lat: 20, lng: 0 }, 2);
+      assert.equal(await page.evaluate(() => window.locationCalls), 0);
+    } finally { await page.close(); }
+  }
+});
+
+// Deliberately let a mocked fetch resolve after abort, so guards also cover already-buffered responses.
+async function deferVisitorLocation(page) {
+  await page.addInitScript(() => {
+    const original = window.fetch;
+    window.fetch = (input, init) => {
+      if (input !== '/api/map-tool/location') return original(input, init);
+      window.visitorAborted = false;
+      init.signal.addEventListener('abort', () => { window.visitorAborted = true; });
+      return new Promise((resolve) => {
+        window.releaseVisitor = () => resolve(new Response(JSON.stringify({ location: { lat: 28.6139, lng: 77.209 } }), { headers: { 'Content-Type': 'application/json' } }));
+      });
+    };
+  });
+}
+
+test('late visitor responses and timeouts never override map gestures, searches, or location editing', async () => {
+  for (const action of ['pan', 'zoom', 'search', 'edit', 'timeout']) {
+    const page = await locationTestPage();
+    await deferVisitorLocation(page);
+    try {
+      await page.goto(new URL(tool, base).href);
+      await readyForLocation(page);
+      const canvas = page.locator('#mm-canvas canvas');
+      if (action === 'pan') {
+        await canvas.scrollIntoViewIfNeeded();
+        const box = await canvas.boundingBox();
+        await page.mouse.move(box.x + 100, box.y + 100);
+        await page.mouse.down();
+        await page.mouse.move(box.x + 160, box.y + 130, { steps: 10 });
+        await page.mouse.up();
+      } else if (action === 'zoom') await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
+      else if (action === 'search') {
+        await page.locator('#mm-query').evaluate((input) => { input.disabled = false; });
+        await page.locator('#mm-query').fill('Looking for a place');
+      } else if (action === 'edit') await page.locator('#mm-coordinates').click();
+      else await page.waitForFunction(() => window.visitorAborted === true);
+      assert.equal(await page.evaluate(() => window.visitorAborted), true);
+      await page.evaluate(() => window.releaseVisitor());
+      await page.waitForTimeout(100); // Let the deliberately late response reach the editor callback.
+      if (action === 'edit') {
+        await page.locator('#mm-marker-dialog').getByRole('button', { name: 'Cancel', exact: true }).click();
+      }
+      if (action === 'pan') {
+        // The pan moves west of the fallback center; a Delhi response would jump far east.
+        await page.waitForTimeout(500);
+        await page.locator('#mm-map-pick').click();
+        await canvas.click({ position: { x: 200, y: 200 } });
+        assert.ok(Number(await page.locator('#mm-marker-dialog [name=lng]').inputValue()) < 0);
+      } else {
+        if (action === 'zoom') await page.waitForTimeout(500);
+        await probeCamera(page, { lat: 20, lng: 0 }, action === 'zoom' ? 3 : 2);
+      }
+    } finally { await page.close(); }
+  }
+});
+
+test('Locate Me requests permission only on click, never creates a pin, and ignores stale permission results', async () => {
+  const page = await locationTestPage();
+  await page.route('**/api/map-tool/location', (route) => route.fulfill({ json: { location: null } }));
+  try {
+    await page.goto(new URL(tool, base).href);
+    await readyForLocation(page);
+    assert.equal(await page.evaluate(() => window.locationCalls), 0);
+    await page.getByRole('button', { name: 'Locate Me', exact: true }).click();
+    assert.equal(await page.evaluate(() => window.locationCalls), 1);
+    await page.evaluate(() => window.locationSuccess({ coords: { latitude: 51.5074, longitude: -0.1278 } }));
+    await page.getByText('Map centered on your location.', { exact: true }).waitFor();
+    let form = await probeCamera(page, { lat: 51.5074, lng: -0.1278 }, 12);
+    await form.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await page.getByRole('button', { name: 'Locate Me', exact: true }).click();
+    await page.evaluate(() => window.locationError({ code: 1 }));
+    await page.getByText('Location unavailable. You can still move the map or place a pin.', { exact: true }).waitFor();
+    form = await probeCamera(page, { lat: 51.5074, lng: -0.1278 }, 12);
+    await form.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await page.getByRole('button', { name: 'Locate Me', exact: true }).click();
+    await page.locator('#mm-coordinates').click();
+    await page.evaluate(() => window.locationSuccess({ coords: { latitude: 28.6139, longitude: 77.209 } }));
+    await form.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await probeCamera(page, { lat: 51.5074, lng: -0.1278 }, 12);
+    assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
+  } finally { await page.close(); }
+});
+
+test('visitor location is excluded from example, recovered, shared and embedded maps', async () => {
+  const configuration = { ...draft, markers: [marker, { ...marker, title: 'Second pin', lat: 40.7, lng: -73.9 }] };
+  const saved = await (await request('/api/maps', 'POST', { configuration, verification: 'publish-map' })).json();
+  const page = await locationTestPage();
+  const locationRequests = [];
+  page.on('request', (req) => { if (req.url().endsWith('/api/map-tool/location')) locationRequests.push(req.url()); });
+  try {
+    for (const path of [`${tool}?example=nyc`, `/map/${saved.id}`, `/embed/${saved.id}`]) {
+      await page.goto(new URL(path, base).href);
+      await page.locator('.mm-map-marker').first().waitFor();
+      assert.equal(await page.evaluate(() => window.locationCalls), 0);
+    }
+    assert.deepEqual(locationRequests, []);
+    await deferVisitorLocation(page);
+    await page.goto(new URL(tool, base).href);
+    await readyForLocation(page);
+    await page.locator('#mm-recovery-file').setInputFiles({ name: 'recovery.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(saved)) });
+    await page.getByText(/Map opened for editing/).waitFor();
+    const before = await page.locator('.mm-map-marker').evaluateAll((pins) => pins.map((pin) => pin.style.transform));
+    await page.evaluate(() => window.releaseVisitor());
+    await page.waitForTimeout(100);
+    assert.deepEqual(await page.locator('.mm-map-marker').evaluateAll((pins) => pins.map((pin) => pin.style.transform)), before);
+    assert.equal(await page.locator('#mm-locations li').count(), 2);
+  } finally {
+    await page.close();
+    await request(`/api/maps/${saved.id}`, 'DELETE', undefined, { headers: { Authorization: `Bearer ${saved.token}` } });
+  }
+});
 
 for (const mobile of [false, true]) test(`pin drafts support ${mobile ? 'mobile touch' : 'desktop mouse'} placement, dragging, cancellation and saving without geocoding`, async () => {
   const context = await (await browserForMaps()).newContext({
