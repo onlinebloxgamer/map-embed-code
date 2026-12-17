@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="robots" content="noindex,nofollow" /><meta name="referrer" content="strict-origin-when-cross-origin" /><title>Shared drawing map</title></head>
+<body><main>
+  <header id="drawing-summary" hidden><h1 id="drawing-title"></h1><p id="drawing-description"></p></header>
+  <p id="drawing-view-status" role="status">Loading map…</p>
+  <div id="drawing-view-map" aria-label="Shared interactive drawing map"></div>
+  <section id="drawing-view-legend" class="draw-legend" aria-label="Map legend"></section>
+  <form id="drawing-view-checker" hidden><label>Latitude <input name="lat" type="number" step="any" min="-90" max="90" required /></label><label>Longitude <input name="lng" type="number" step="any" min="-180" max="180" required /></label><button type="submit">Check coverage</button><p id="drawing-view-result" role="status"></p></form>
+  <details id="drawing-view-features"><summary>Map features</summary><ul id="drawing-view-list"></ul></details>
+  <noscript>Enable JavaScript to view this interactive map.</noscript>
+</main><script is:inline id="drawing-data" type="application/json">null</script><script src="../lib/drawing/viewer.ts"></script></body></html>
+<style is:global>
+  html,body{margin:0;font:14px Arial,sans-serif;color:#171717;background:white}*{box-sizing:border-box}main{display:flex;flex-direction:column;min-height:100svh}#drawing-view-map{height:70svh;min-height:260px;flex:1}header{padding:16px}h1{font-size:22px;margin:0 0 8px}p{margin:6px 0}button,input{font:inherit;min-height:44px;padding:8px;border:1px solid #bbb;border-radius:6px;background:white;color:#171717}button{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #0070f3;outline-offset:2px}form{padding:12px;display:flex;flex-wrap:wrap;gap:8px}form label{display:flex;flex-direction:column}form p{width:100%}[hidden]{display:none!important}.draw-map-label{line-height:1.2;max-width:240px;overflow-wrap:anywhere;padding:4px;min-height:32px}#drawing-view-status{padding:8px 12px}.draw-legend{padding:12px;font-size:13px}.draw-legend h3{margin:0 0 8px}.draw-legend ul{padding:0;margin:0;list-style:none;display:flex;gap:8px 20px;flex-wrap:wrap}.draw-legend li{display:flex;gap:8px;align-items:center;max-width:400px;overflow-wrap:anywhere}.draw-legend-swatch{width:20px;height:14px;flex-shrink:0}details{padding:12px}summary{cursor:pointer;min-height:44px}#drawing-view-list{padding:0;list-style:none}#drawing-view-list li{margin-bottom:8px}body[data-embedded=true] main{height:100svh;min-height:0}body[data-embedded=true] #drawing-view-map{height:0;min-height:140px}body[data-embedded=true] .draw-legend{max-height:25svh;overflow:auto}body[data-embedded=true] #drawing-view-features{display:none}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>

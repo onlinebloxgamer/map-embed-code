@@ -14,6 +14,7 @@ const home = localizedPath("/", lang);
 const targetPath = translationPath ?? "/";
 
 const navLinks = [
+    ...(lang === 'en' ? [{ label: 'Draw on a Map', href: '/draw-on-a-map/', destinationLanguage: 'en' }] : []),
     { label: copy.generator, href: `${home}#generator` },
     { label: multipleMapsNavigation[lang].tool, href: localizedPath(multipleMapsPath, lang), destinationLanguage: lang },
     { label: copy.how, href: `${home}#how-it-works` },

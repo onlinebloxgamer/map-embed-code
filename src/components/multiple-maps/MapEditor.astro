@@ -37,6 +37,7 @@ const copy = editorCopy[lang];
       <ol id="mm-locations" class="mm-locations" aria-label={copy.addedLocations}></ol>
       <button type="button" id="mm-example" class="mm-text-button">{copy.example}</button>
       <p id="mm-edit-status" class="mm-secondary-text" role="status"></p>
+      {lang === 'en' && <div class="mm-actions"><button type="button" id="mm-drawing-backup" class="btn-ghost-sm">Download drawing project</button><a href="/draw-on-a-map/">Open drawing editor</a></div>}
     </div>
 
     <section id="mm-live-preview" class="mm-map-card card" aria-labelledby="mm-live-heading" tabindex="-1">

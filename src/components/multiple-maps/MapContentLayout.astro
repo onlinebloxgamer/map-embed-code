@@ -62,6 +62,7 @@ const structuredData = kind === 'tool'
     </header>
     <div class="container mm-page">
       <slot />
+      {lang === 'en' && <p>Need boundaries or annotations alongside your pins? <a href="/draw-on-a-map/">Draw on a map</a> with polygons, radius circles, lines and text.</p>}
     </div>
   </main>
   <Footer lang={lang} />

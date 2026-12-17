@@ -14,6 +14,7 @@ const footerLinks = [
         group: copy.groups[0],
         links: [
             { label: copy.links[0], href: `${home}#generator` },
+            ...(lang === 'en' ? [{ label: 'Draw on a Map', href: '/draw-on-a-map/' }] : []),
             { label: copy.links[1], href: `${home}#how-it-works` },
             { label: copy.links[2], href: `${home}#features` },
         ],

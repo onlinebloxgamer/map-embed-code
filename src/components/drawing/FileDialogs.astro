@@ -1,0 +1,101 @@
+---
+const groups = {
+  'Map contents': {base:'Basemap',draw:'Visible shapes and lines',markers:'Markers',annotations:'Text annotations',heading:'Map title',intro:'Map description',legend:'Legend',scale:'Scale bar',north:'North arrow'},
+  'Feature information': {names:'Feature names',notes:'Feature descriptions',coords:'Coordinates',numbers:'Marker number or letter',symbols:'Marker symbol in details'},
+  'Lines and paths': {line:'Line distance',segments:'Segment distances',total:'Total path distance'},
+  'Polygons': {area:'Polygon area',perimeter:'Polygon perimeter',edges:'Edge lengths'},
+  'Circles': {radius:'Radius',diameter:'Diameter',circleArea:'Circle area',circumference:'Circumference'},
+  'Rectangles': {rectWidth:'Width',rectHeight:'Height',rectArea:'Rectangle area',rectPerimeter:'Rectangle perimeter'}
+};
+---
+<dialog id="draw-import-dialog" aria-labelledby="draw-import-title">
+  <h2 id="draw-import-title">Import a map</h2>
+  <p>Choose or drop a GeoJSON, KML, GPX, CSV or JSON project file (up to 2 MiB). Review the preview before applying it.</p>
+  <label>Map file <input id="draw-import-file" type="file" accept=".geojson,.json,.kml,.gpx,.csv" /></label>
+  <div id="draw-import-preview" role="status">No file selected.</div>
+  <label>Import behavior <select id="draw-import-mode"><option value="merge">Merge with current map</option><option value="replace">Replace current map</option></select></label>
+  <button type="button" id="draw-import-apply" disabled>Apply import</button>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<dialog id="draw-export-dialog" aria-labelledby="draw-export-title">
+  <h2 id="draw-export-title">Download your map</h2>
+  <form id="draw-export-form">
+    <div id="export-settings">
+    <label>Format <select name="format"><option value="png">PNG image</option><option value="jpg">JPG image</option><option value="pdf">PDF document</option><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="gpx">GPX tracks and waypoints</option><option value="json">Complete JSON project backup</option></select></label>
+    <fieldset id="draw-image-options"><legend class="draw-sr">Image and PDF options</legend>
+      <label>Preset<select name="preset"><option value="clean">Clean Map</option><option value="annotated">Annotated Map</option><option value="presentation">Presentation Map</option><option value="report">Detailed Map Report</option><option value="custom">Custom</option></select></label>
+      <div class="flex flex-wrap gap-2"><button type="button" id="export-reset">Reset to clean</button><button type="button" id="export-reuse">Use last settings</button></div>
+      <div class="grid grid-cols-2 gap-2">
+      <label>Resolution<select name="width"><option value="800">Standard · 800</option><option value="1280">HD · 1280</option><option value="1920">Full HD · 1920</option><option value="2560">High · 2560</option><option value="custom">Custom pixels</option></select></label>
+      <label>Orientation<select name="orientation"><option value="view">As viewed</option><option value="landscape">Landscape</option><option value="portrait">Portrait</option><option value="square">Square</option></select></label>
+      <label>Custom width<input name="cw" type="number" min="400" max="3840" value="1200"/></label>
+      <label>Custom height<input name="ch" type="number" min="300" max="3840" value="800"/></label>
+      <label>JPG quality<input name="quality" type="number" min=".1" max="1" step=".1" value=".9"/></label>
+      <label>PDF page<select name="page"><option value="landscape">A4 landscape</option><option value="portrait">A4 portrait</option></select></label>
+      </div>
+      <label>Coverage<select name="coverage"><option value="current">Current map view</option><option value="all">Fit all drawings</option><option value="selected">Selected drawings only</option></select></label>
+      <small id="export-hint">Select a visible drawing in the editor to export a selection.</small>
+      <label>Fit padding (pixels)<input name="padding" type="number" min="0" max="140" value="48"/></label>
+      {Object.entries(groups).map(([group,items],index)=><details open={!index}><summary>{group}</summary>
+        <div class="grid grid-cols-2 gap-2">{Object.entries(items).map(([key,label])=><label class="ex-check"><input type="checkbox" name={key} data-content checked={!index && ['base','draw','markers','annotations'].includes(key)}/>{label}</label>)}</div>
+        {!index && <>
+          <label>Title<input name="title" maxlength="120" autocomplete="off"/></label>
+          <label>Description<textarea name="description" maxlength="1000"></textarea></label>
+          <label>Marker labels<select name="captions"><option value="inherit">As on map</option><option value="show">Show</option><option value="hide">Hide</option></select></label>
+        </>}
+      </details>)}
+      <label>Information placement<select name="placement"><option value="map">On the map</option><option value="section">Compact section below</option></select></label>
+      <details><summary>Choose drawings and details</summary><p>Include each drawing and its optional information independently.</p><div id="export-list"></div></details>
+      <details id="export-key"><summary>Legend layout and entries</summary>
+        <label>Legend title<input name="keyTitle" maxlength="100"/></label>
+        <label>Entries<select name="mode"><option value="group">Group identical entries</option><option value="individual">Individual entries</option><option value="custom">Custom legend</option></select></label>
+        <div id="export-order"></div>
+        <label>Position<select name="position">{['Below','Beside','Top left','Top right','Bottom left','Bottom right'].map(v=><option>{v}</option>)}</select></label>
+        <div class="grid grid-cols-2 gap-2">
+        <label>Columns<select name="columns"><option value="0">Automatic</option><option>1</option><option>2</option><option>3</option></select></label>
+        <label>Font size<input type="number" name="font" min="10" max="32" value="14"/></label>
+        <label>Background<input type="color" name="bg" value="#ffffff"/></label>
+        <label>Opacity<input type="number" name="opacity" min="0" max="1" step=".05" value=".95"/></label>
+        {['Counts','Descriptions','Compact','Border'].map(v=><label class="ex-check"><input type="checkbox" name={v} checked={v!=='Descriptions'}/>{v}</label>)}
+        </div>
+      </details>
+    </fieldset>
+    <p id="export-data-note">JSON backups preserve hidden layers and settings. Private recovery credentials are excluded. KML omits advanced styling. GPX omits polygons and text.</p>
+    </div>
+    <figure id="export-preview"><div id="export-paper"></div><figcaption role="status"></figcaption><p>Map credits are always included. Change the aspect ratio to show more of the surrounding area.</p></figure>
+    <button type="submit">Download</button>
+  </form>
+  <p id="draw-export-status" role="status"></p>
+  <form method="dialog"><button>Cancel</button></form>
+</dialog>
+<style is:global>
+#draw-export-dialog{width:960px;padding:16px;display:none}
+#draw-export-dialog[open]{display:grid;grid-template-columns:1fr auto;gap:8px}
+#draw-export-title,#draw-export-form{grid-column:1/-1}
+#draw-export-form{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:12px}
+#export-settings{max-height:60dvh;overflow:auto;padding:4px 10px;overscroll-behavior:contain}
+#draw-image-options{min-width:0;border:none;padding:0}
+#draw-export-form summary{padding:12px 4px;font-weight:600;border-top:1px solid var(--draw-border)}
+#draw-export-form label{min-width:0;margin:6px 0;overflow-wrap:anywhere}
+#draw-export-form .ex-check{flex-direction:row;align-items:center;min-height:44px;margin:0}
+#draw-export-form input[type=checkbox]{width:32px;height:20px;min-height:20px;flex:none;accent-color:#171717}
+#draw-export-form input[type=checkbox]:not([role=switch]){width:20px;padding:0}
+#export-preview{text-align:center;align-self:center;min-width:0;color:#4d4d4d}
+#export-paper{display:grid;place-items:center;background:#f2f2f2;padding:10px;margin-bottom:8px}
+#export-paper canvas{max-width:100%;max-height:46dvh;object-fit:contain}
+#draw-export-form button[type=submit]{grid-column:1/-1;background:#171717;color:white;min-height:44px}
+#draw-export-form button[type=submit]:hover{background:#383838}
+#draw-export-dialog form[method=dialog]{margin:0}
+#export-list>div,#export-order>div{display:flex;align-items:center;gap:6px;border-top:1px solid #eee;overflow-wrap:anywhere}
+#export-list span,#export-order input[type=text]{flex:1;min-width:0}
+@media(max-width:720px){
+#draw-export-form{grid-template-columns:minmax(0,1fr);gap:6px}
+#export-preview{grid-row:1}
+#export-preview p{display:none}
+#export-paper canvas{max-height:19dvh}
+#export-settings{max-height:37dvh}
+#draw-export-dialog{padding:10px;grid-template-columns:minmax(0,1fr) auto}
+#draw-export-title{font-size:18px;margin:0}
+#draw-export-form :is(input:not([type=checkbox]),select,button,textarea){font-size:16px;min-height:44px}
+}
+</style>

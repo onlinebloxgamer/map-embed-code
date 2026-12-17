@@ -1,0 +1,16 @@
+<dialog id="draw-share-dialog" aria-labelledby="draw-share-title">
+  <h2 id="draw-share-title">Save, share &amp; embed</h2>
+  <p>Saving publishes a public map. Keep the private recovery file to update or delete it later. Changes appear after you save again; the public link stays the same.</p>
+  <form id="draw-save-form"><label>Map title <input name="title" maxlength="120" required /></label><label>Description <textarea name="description" maxlength="1000"></textarea></label><button type="submit">Save public map</button></form>
+  <p id="draw-share-status" role="status"></p>
+  <section id="draw-share-links" hidden>
+    <label>Public map URL <input id="draw-public-url" readonly /></label><button type="button" id="draw-copy-link">Copy public URL</button>
+    <button type="button" id="draw-recovery-download">Download private recovery file</button>
+    <form id="draw-embed-form"><label>Width <input name="width" type="number" min="240" max="2400" value="800" /></label><label>Height <input name="height" type="number" min="240" max="1600" value="450" /></label><label>Initial zoom <input name="zoom" type="number" min="0" max="20" step="any" value="10" /></label><label class="draw-check"><input name="responsive" type="checkbox" checked /> Responsive width</label><label class="draw-check"><input name="navigation" type="checkbox" checked /> Map navigation</label><label class="draw-check"><input name="legend" type="checkbox" checked /> Show legend</label><button type="submit">Update embed preview</button></form>
+    <label>Iframe code <textarea id="draw-embed-code" readonly rows="4"></textarea></label><button type="button" id="draw-copy-embed">Copy iframe code</button>
+    <iframe id="draw-embed-preview" title="Saved map embed preview" width="100%" height="300" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <button type="button" id="draw-delete-saved">Delete saved map</button>
+  </section>
+  <details><summary>Restore editing access</summary><p>Choose your private drawing recovery file. It is sent only to this site’s protected recovery endpoint.</p><label>Private recovery file <input id="draw-recovery-file" type="file" accept=".json" /></label><button type="button" id="draw-recover">Open saved drawing</button></details>
+  <form method="dialog"><button>Close</button></form>
+</dialog>

@@ -60,6 +60,7 @@ const structuredData = [
     <main id="main-content">
         <Hero lang={lang} />
         <MapGenerator lang={lang} />
+        {lang === 'en' && <p class="container" style="padding-block:24px">Need to mark a route or outline an area? <a href="/draw-on-a-map/" style="text-decoration:underline">Draw shapes, lines and annotations on a map</a>, then download or embed your drawing.</p>}
         <HowItWorks lang={lang} />
         <Features lang={lang} />
         <PlatformSupport lang={lang} />

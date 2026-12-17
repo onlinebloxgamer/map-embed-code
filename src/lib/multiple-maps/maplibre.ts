@@ -461,5 +461,7 @@ export function mountMap(element: HTMLElement, initialMarkers: Marker[], initial
     map.jumpTo({ center: [center.lng, Math.max(-85.051129, Math.min(85.051129, center.lat))], zoom: element.clientWidth < 600 ? 11 : 12 });
   }
 
-  return { draw, fit, show, beginDraft, previewDraft, endDraft, locate };
+  return { draw, fit, show, beginDraft, previewDraft, endDraft, locate,
+    viewport: () => ({ center: [map.getCenter().wrap().lng, map.getCenter().lat] as [number, number], zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() }),
+  };
 }

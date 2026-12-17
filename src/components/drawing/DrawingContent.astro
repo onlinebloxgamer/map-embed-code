@@ -1,0 +1,117 @@
+<article class="draw-content readable-surface">
+  <section>
+    <h2>How to Draw on a Map Online</h2>
+    <ol>
+      <li>Find your area by entering an address or latitude, longitude. Address searches require a verification check; coordinates work directly.</li>
+      <li>Choose a tool beside the map. Click to place vertices, double-click to finish a polygon or polyline, or drag with the Pen. Escape cancels an unfinished drawing.</li>
+      <li>Select a drawing on the map or in Layers. Change its appearance in the properties panel and choose Apply properties.</li>
+      <li>Open Download to save an image or an editable project backup. Use Share to publish your map or Embed map to add it to your website.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>What Can You Draw on a Map?</h2>
+    <p>Draw lines for direct connections, polylines for a sequence of stops, and arrows for directions. Use polygons for irregular boundaries, rectangles for simple regions, and circles for coverage around a location. The Pen follows your movement; Highlight makes a translucent stroke. Markers identify places, and text annotations explain them.</p>
+    <p>These drawings use geographic coordinates, so they stay with their locations when you pan or zoom. They do not snap to roads or calculate driving routes.</p>
+    <figure>
+      <img
+        src="/guides/riverside-walk-map.webp"
+        alt="Riverside Walk map with purple arrows linking three numbered stops in order from Market to Gardens to River Café. A yellow polygon highlights the gardens."
+        title="Riverside Walk — an illustrated route with numbered stops"
+        width="1536"
+        height="1024"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>Try this idea for a walking tour. Number each stop, draw arrows to show the direction of travel and shade the area you want visitors to explore.</figcaption>
+    </figure>
+  </section>
+  <section>
+    <h2>Customize Your Map Drawings</h2>
+    <p>Set stroke colors, widths, opacity and dash patterns. Filled shapes have separate fill colors and transparency. Text supports size, alignment, rotation and a background; markers support pin, circle and number symbols.</p>
+    <p>Name and group features to find them in the list. Move them up or down, duplicate them, hide them or lock them against editing. Select an unlocked shape to adjust its vertices, or edit its coordinates in the properties panel. Undo and Redo help recover from changes. The legend follows visible features and can include descriptions.</p>
+  </section>
+  <section>
+    <h2>Measure Distance and Area on a Map</h2>
+    <p>Select a line to see its total distance and individual segment lengths. Polygons show area and perimeter; circles show radius, diameter, circumference and area. Choose meters, kilometers, feet, yards or miles for distance, and square meters, square kilometers, square feet, acres or hectares for area.</p>
+    <p>Measurements estimate geographic distances and areas. They do not account for terrain, legal boundaries or road travel. Use a qualified surveyor for property decisions. To draw a property outline for a presentation, place vertices along a boundary you already know and label it as illustrative.</p>
+  </section>
+  <section>
+    <h2>Create Delivery Zones and Service Areas</h2>
+    <p>Draw separate polygons for each service zone, give them names and colors, and add descriptions such as delivery days. For distance bands, open Radius circles, choose a center and enter several comma-separated radii. You can use a map click, searched location or the map center.</p>
+    <p>The coverage checker reports every visible polygon or circle containing a coordinate, including overlaps. It distinguishes a point outside all zones. Public maps can offer the same coordinate check. A radius is straight-line coverage, so it cannot establish a driving time or guarantee that an address is reachable.</p>
+  </section>
+  <section>
+    <h2>Download Your Map Without a Watermark</h2>
+    <p>Download PNG or JPG images, or an A4 PDF in portrait or landscape. Choose an output size and include a title, description and legend. Exports contain required OpenStreetMap and OpenFreeMap attribution without a promotional watermark. An internet connection and available basemap tiles are needed for a complete image.</p>
+    <p>Use project JSON to preserve editable settings and all features. GeoJSON shares geometry, KML keeps compatible basic styling, and GPX exports markers and line tracks. GPX cannot represent filled polygons or text annotations; the export dialog explains omissions before downloading.</p>
+    <p>Import GeoJSON, KML, GPX, CSV coordinates or a compatible project backup. Review the import preview, then merge it or replace the current map. Imports are limited to 2 MiB, and projects to 200 features, 2,000 vertices per feature, 10,000 total vertices and 256 KiB of serialized data.</p>
+  </section>
+  <section>
+    <h2>Save, Share and Embed Your Drawn Map</h2>
+    <p>Drawing requires no account. Changes are saved as a draft in this browser. A downloaded project backup lets you move your drawing to another device; browser storage alone can be cleared or become unavailable.</p>
+    <p>Save / share publishes the map after verification. Keep the private recovery file: it grants access to update or delete your saved map without signing in. Share only the public link or iframe, never the recovery file. Updates keep the same public URL and may take up to a minute to appear.</p>
+    <p>The embed controls set dimensions, responsive sizing, zoom, navigation and legend visibility, with a preview before copying. Hidden features are excluded from public responses. Published visible content is accessible to anyone with the URL; map creation and address searches have abuse-prevention limits.</p>
+  </section>
+  <section>
+    <h2>Who Can Use This Map Drawing Tool?</h2>
+    <p>Plan an event layout, illustrate a classroom geography lesson, mark farm fields, present property outlines, organize a travel itinerary or explain delivery territories. Optional templates add labeled examples around the current map center. They are synthetic starting points, not verified routes, boundaries or business coverage.</p>
+    <p>For a map focused on locations, try the <a href="/multiple-location-map-generator/">Multiple Location Map Generator</a>. Its Download drawing project action transfers markers into this editor. For a single Google Maps iframe, use the <a href="/#generator">map embed code generator</a>. Read the <a href="/guides/embed-google-map-multiple-locations/">guide to embedding multiple locations</a> to compare the available approaches.</p>
+  </section>
+  <section>
+    <h2>Frequently Asked Questions</h2>
+    <details><summary>Can I draw on a map for free without signing up?</summary><p>Yes. Open the editor and choose a drawing tool. Drawing, customization and downloads need no account. Publishing and address search require verification and are subject to usage limits.</p></details>
+    <details><summary>Can I draw a circle with a specific radius?</summary><p>Yes. Radius circles accepts one or several distances in meters, kilometers, feet, yards or miles. Set the center, enter the radii and add the circles. Select a circle afterward to edit its radius or center.</p></details>
+    <details><summary>Can I draw multiple delivery zones and measure their area?</summary><p>Yes. Use polygons or circles, name each zone and select it to see its area. The coverage checker lists all matching visible zones for a coordinate.</p></details>
+    <details><summary>What happens if I close my browser?</summary><p>Wait for “Saved in this browser” before closing. The editor restores that draft when you return using the same browser storage. Private browsing, cleared site data or storage failures can remove it, so download a project backup for work you need to keep.</p></details>
+    <details><summary>Can I save and edit a map on another device?</summary><p>Import a project JSON backup to continue locally, or restore a published map using its private recovery file in Save / share. The public viewing link alone cannot authorize changes.</p></details>
+    <details><summary>Can I import GeoJSON, KML or GPX?</summary><p>Yes, within the displayed size and geometry limits. The preview reports unsupported or invalid features. External KML resources are not fetched, and advanced styling may not transfer. Project JSON is the preferred format for preserving editor settings.</p></details>
+    <details><summary>Can I use the drawing tool on my phone?</summary><p>The layout adapts to smaller screens with a horizontal tool strip and collapsible properties panel. Tap tools and points, and use the Pan tool to navigate. Detailed vertex work is easier on a larger screen; coordinate fields offer an alternative to dragging small handles.</p></details>
+    <details><summary>Does this tool use Google Maps?</summary><p>No. The drawing editor uses MapLibre with OpenFreeMap basemaps and OpenStreetMap-derived data. The separate embed code generator can produce a Google Maps iframe.</p></details>
+  </section>
+</article>
+<style>
+  .draw-content {
+    width: 100%;
+    max-width: 820px;
+    margin: var(--spacing-2xl) auto;
+    padding: var(--spacing-lg);
+    color: var(--color-body);
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+  section + section {
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--color-hairline);
+  }
+  h2 {
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-ink);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -.02em;
+  }
+  p + p { margin-top: var(--spacing-md); }
+  figure { margin: var(--spacing-lg) 0; }
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+  }
+  figcaption { margin-top: var(--spacing-xs); font-size: .875rem; line-height: 1.5; }
+  ol { list-style: decimal; padding-inline-start: var(--spacing-lg); }
+  li + li { margin-top: var(--spacing-xs); }
+  a { color: var(--color-map-green-deep); text-decoration: underline; text-underline-offset: .18em; }
+  details + details { border-top: 1px solid var(--color-hairline); }
+  summary { cursor: pointer; padding-block: var(--spacing-sm); font-weight: 500; color: var(--color-ink); }
+  summary::marker, summary:hover { color: var(--color-map-green-deep); }
+  details p { padding-bottom: var(--spacing-md); }
+  @media (max-width: 640px) {
+    .draw-content { padding: var(--spacing-md); margin-block: var(--spacing-lg); }
+    h2 { font-size: 1.375rem; }
+  }
+</style>

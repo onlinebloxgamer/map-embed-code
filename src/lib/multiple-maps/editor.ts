@@ -76,6 +76,17 @@ export async function startEditor() {
   let markerOpener: HTMLElement | null = null;
   let expanded = false;
   let basemapAvailable = true;
+  byId<HTMLButtonElement>('drawing-backup')?.addEventListener('click', async () => {
+    try {
+      if (!markers.length) { editorStatus.textContent = 'Add at least one location before downloading a drawing project.'; return; }
+      const [{ markerProject }, { exportData, download }] = await Promise.all([import('../drawing/imports'), import('../drawing/file-exports')]);
+      const values = new FormData(publishForm);
+      const project = markerProject({ title: dataText(values, 'title') || 'Location map', description: dataText(values, 'description'), markers, settings });
+      if (liveMap) project.viewport = liveMap.viewport();
+      const result = exportData(project, 'json'); download(new Blob([result.text], { type: result.mime }), 'locations-drawing-project.json');
+      editorStatus.textContent = 'Project downloaded. Open the drawing editor and choose Import. Marker positions, names, descriptions, colors and icons are included.';
+    } catch { editorStatus.textContent = 'This map could not be converted. Check the map title and location values.'; }
+  });
   let expandedScroll = { x: 0, y: 0 };
   const outsideInert = new Map<HTMLElement, boolean>();
 

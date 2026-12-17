@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.19.0"
   },
   "scripts": {
     "dev": "astro dev",
@@ -11,6 +11,7 @@
     "check": "astro check && tsc --project functions/tsconfig.json",
     "test:maps": "npm run build && node --test tests/multiple-maps-unit.test.mjs tests/multiple-maps.test.mjs",
     "test:indexnow": "node --test tests/indexnow.test.mjs",
+    "test:drawing": "npm run build && node --test --test-concurrency=1 tests/drawing-export.test.mjs tests/drawing-unit.test.mjs tests/drawing-marker.test.mjs tests/drawing-shape.test.mjs tests/drawing-interactions.test.mjs tests/drawing-browser.test.mjs tests/drawing-ui.test.mjs tests/drawing-server.test.mjs tests/drawing-seo.test.mjs",
     "indexnow:all": "node scripts/indexnow.mjs all",
     "indexnow:changed": "node scripts/indexnow.mjs changed",
     "indexnow:check": "node scripts/indexnow.mjs check",
@@ -21,19 +22,29 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
     "@tailwindcss/vite": "^4.3.3",
+    "@tmcw/togeojson": "^7.1.4",
+    "@turf/area": "^7.5.1",
+    "@turf/boolean-point-in-polygon": "^7.5.1",
+    "@turf/circle": "^7.5.1",
+    "@turf/distance": "^7.5.1",
+    "@turf/helpers": "^7.5.1",
+    "@turf/length": "^7.5.1",
     "astro": "^7.3.8",
+    "jspdf": "^4.2.1",
     "maplibre-gl": "^6.19.0",
     "papaparse": "^5.7.1",
     "tailwindcss": "^4.3.3",
+    "terra-draw": "^1.40.0",
+    "terra-draw-maplibre-gl-adapter": "^1.5.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@cloudflare/workers-types": "^5.20261119.1",
     "@types/papaparse": "^5.5.2",
-    "miniflare": "5.20261118.0-beta",
+    "miniflare": "^5.20261208.1",
     "playwright": "^1.65.1",
     "typescript": "~5.9.3",
-    "wrangler": "^4.165.0"
+    "wrangler": "^4.173.1"
   }
 }

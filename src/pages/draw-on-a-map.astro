@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import Editor from '../components/drawing/Editor.astro';
+import DrawingContent from '../components/drawing/DrawingContent.astro';
+import { drawingTool } from '../lib/drawing/tool-config';
+import '../styles/drawing-editor.css';
+const canonical = new URL(drawingTool.path, Astro.site).href;
+const structuredData = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: drawingTool.heading, url: canonical, description: drawingTool.description, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: 'en', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: 'Draw on a Map', item: canonical },
+  ] },
+];
+---
+<BaseLayout title={drawingTool.title} description={drawingTool.description} canonical={canonical} structuredData={structuredData}>
+  <Header />
+  <main id="main-content" class="draw-page">
+    <header class="draw-intro readable-surface">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Draw on a Map</span></nav>
+      <h1 class="text-heading-lg">{drawingTool.heading}</h1>
+      <p class="text-body-lg">Mark places, draw routes and measure areas. No account needed.</p>
+    </header>
+    <Editor />
+    <DrawingContent />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .draw-intro {
+    width: 100%;
+    margin-bottom: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+    color: var(--color-body);
+  }
+  nav { font-size: .8125rem; }
+  a { color: var(--color-map-green-deep); text-underline-offset: .18em; }
+  a:hover { text-decoration: underline; }
+  h1 { margin-block: var(--spacing-xs); color: var(--color-ink); text-wrap: balance; }
+  @media (max-width: 640px) {
+    .draw-intro { padding: var(--spacing-md); }
+    h1 { font-size: 1.625rem; line-height: 1.2; letter-spacing: -.04em; }
+  }
+</style>

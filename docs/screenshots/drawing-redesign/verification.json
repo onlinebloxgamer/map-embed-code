@@ -1,0 +1,13 @@
+{
+  "viewports": [
+    360,
+    390,
+    768,
+    1024,
+    1366,
+    1440,
+    1920
+  ],
+  "errors": [],
+  "basemap": "live OpenFreeMap"
+}

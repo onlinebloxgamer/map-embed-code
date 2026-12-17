@@ -409,6 +409,11 @@ test('editor and viewer work in a browser, including mobile layout and a cross-o
   await editor.locator('select[name=color]').selectOption('purple');
   await editor.getByRole('button', { name: 'Save Location' }).click();
   await page.getByRole('button', { name: 'Fit All Locations' }).click();
+  const drawingDownload = page.waitForEvent('download'); await page.locator('#mm-drawing-backup').click();
+  const drawingProject = JSON.parse(readFileSync(await (await drawingDownload).path(), 'utf8'));
+  assert.equal(drawingProject.format, 'map-embed-drawing'); assert.equal(drawingProject.features[0].properties.name, 'Coordinate pin');
+  assert.deepEqual(drawingProject.features[0].geometry.coordinates, [-73.99, 40.69]);
+  assert.equal(drawingProject.features[0].properties.stroke, '#7540a0'); assert.ok(!('token' in drawingProject));
   await page.getByRole('button', { name: 'Show Coordinate pin on the map' }).click();
   await page.locator('.maplibregl-popup-content').getByText('<img src=x onerror=alert(1)>', { exact: true }).waitFor();
   assert.equal(await page.locator('.maplibregl-popup-content img').count(), 0);

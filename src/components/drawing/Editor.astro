@@ -1,0 +1,167 @@
+---
+import GeographicTools from './GeographicTools.astro';
+import FileDialogs from './FileDialogs.astro';
+import SharingDialog from './SharingDialog.astro';
+import Icon from './Icon.astro';
+import ToolButton from './ToolButton.astro';
+import { drawingTool, type DrawingToolConfig } from '../../lib/drawing/tool-config';
+interface Props { config?: DrawingToolConfig }
+const { config = drawingTool } = Astro.props;
+const enabled = (id: string) => !config.enabledTools || config.enabledTools.some(t => t === id);
+const groups = [
+  { label:'Drawing tools', icon:'freehand', tools:[['freehand','Pen'],['highlighter','Highlighter'],['line','Straight line'],['polyline','Polyline'],['arrow','Arrow']] },
+  { label:'Shapes', icon:'polygon', tools:[['polygon','Polygon'],['rectangle','Rectangle'],['circle','Circle']] },
+  { label:'Annotations', icon:'marker', tools:[['marker','Marker'],['text','Text']] },
+  { label:'Measurement tools', icon:'distance', tools:[['distance','Distance'],['area','Area']] },
+];
+---
+<section id="drawing-editor" class="draw-editor" aria-label="Map drawing editor" data-initial-tool={config.initialTool}>
+  <div class="draw-workspace" id="draw-workspace">
+    <div id="draw-map" class="draw-map" aria-label="Interactive map drawing canvas"></div>
+    <span id="snap-tag" hidden></span>
+    <div id="live-size" hidden></div>
+    <div id="draw-quick" class="draw-surface" hidden>
+      <button type="button" id="edit-shape" hidden>Edit shape</button>
+      <button type="button" id="shape-done" hidden>Done</button>
+      <button type="button" id="shape-undo" data-proxy="draw-undo" hidden>Undo</button>
+      <button type="button" id="vertex-delete" hidden>Delete vertex</button>
+      <button type="button" id="shape-convert" hidden>Convert to polygon</button>
+      <button type="button" id="connect-line">Continue from endpoint</button>
+      <button type="button" id="extend-line">Extend polyline</button>
+      <button type="button" data-proxy="exact-edit" id="radius-quick">Enter exact radius</button>
+      <button type="button" data-proxy="draw-duplicate" aria-label="Duplicate selected feature">Copy</button>
+      <button type="button" data-proxy="draw-delete" aria-label="Remove selected feature"><Icon name="trash"/></button>
+    </div>
+    <button type="button" id="draw-reopen" class="draw-surface" data-panel="draw-panel" hidden>Style</button>
+    <div class="draw-topbar draw-surface">
+      <form id="draw-search" role="search">
+        <label class="draw-sr" for="draw-query">Find an address or coordinates</label>
+        <input id="draw-query" name="query" autocomplete="off" placeholder="Search address or coordinates…" />
+        <button type="submit" class="draw-icon" aria-label="Search" data-tip="Search"><Icon name="search"/></button>
+        <div id="draw-search-results" class="draw-results draw-surface" aria-label="Search results"></div>
+      </form>
+      <div class="draw-history" role="group" aria-label="History">
+        <button type="button" id="draw-undo" class="draw-icon" aria-label="Undo" data-tip="Undo · Ctrl / ⌘ Z" disabled><Icon name="undo"/></button>
+        <button type="button" id="draw-redo" class="draw-icon" aria-label="Redo" data-tip="Redo · Ctrl / ⌘ Shift Z" disabled><Icon name="redo"/></button>
+      </div>
+      <button type="button" id="draw-delete-selection" class="draw-icon draw-wide" aria-label="Delete selected feature" data-tip="Delete selected feature" disabled><Icon name="trash"/></button>
+      <button type="button" id="draw-share" class="draw-wide" aria-label="Save / share"><Icon name="save"/><span>Save</span></button>
+      <button type="button" id="draw-import" class="draw-wide"><Icon name="import"/><span>Import</span></button>
+      <details class="draw-menu draw-download">
+        <summary class="draw-primary" aria-label="Download options"><Icon name="download"/><span class="draw-download-label">Download</span><Icon name="chevron"/></summary>
+        <div class="draw-menu-items draw-surface">
+          <span class="draw-menu-label">Download your map</span>
+          { [['png','PNG image'],['jpg','JPG image'],['pdf','PDF document'],['geojson','GeoJSON'],['kml','KML'],['gpx','GPX'],['json','Project JSON backup']].map(([format,label]) => <button type="button" data-export-format={format}>{label}<span>{format.toUpperCase()}</span></button>) }
+          <button type="button" id="draw-export">All export options</button>
+        </div>
+      </details>
+      <button type="button" class="draw-wide" data-share-open><Icon name="share"/><span>Share</span></button>
+      <button type="button" class="draw-icon draw-wide" data-embed-open aria-label="Embed map" data-tip="Embed map"><Icon name="code"/></button>
+      <details class="draw-menu draw-map-menu">
+        <summary aria-label="More actions and Map menu" data-tip="More / Map"><Icon name="more"/></summary>
+        <div class="draw-menu-items draw-surface">
+          <span class="draw-menu-label">Map &amp; actions</span>
+          <button type="button" data-proxy="draw-share">Save / share map</button>
+          <button type="button" data-proxy="draw-import">Import / restore project</button>
+          <button type="button" data-embed-open>Embed map</button>
+          <button type="button" data-export-format="json">Download project backup</button>
+          <hr/><button type="button" id="draw-new">New map</button>
+          <button type="button" id="draw-restore-draft">Restore previous draft</button>
+          <button type="button" id="draw-clear-draft">Clear browser draft</button>
+          <button type="button" id="draw-clear">Clear all drawings</button>
+          <hr/><button type="button" data-panel="draw-settings-panel">Measurements, radii &amp; templates</button>
+          <button type="button" id="draw-panel-toggle" aria-expanded="false" aria-controls="draw-panel">Open properties</button>
+        </div>
+      </details>
+    </div>
+    <div class="draw-toolbar draw-surface" role="group" aria-label="Drawing tools">
+      {enabled('pan') && <ToolButton tool="pan" label="Pan" initial={config.initialTool}/>}
+      {enabled('select') && <ToolButton tool="select" label="Select / edit" initial={config.initialTool}/>}
+      <span class="draw-tool-divider"></span>
+      {groups.map(group => group.tools.some(([id]) => enabled(id)) && <details class="draw-tool-group">
+        <summary aria-label={group.label} data-tip={group.label}><Icon name={group.icon}/><span class="draw-flyout-dot"></span></summary>
+        <div class="draw-flyout draw-surface"><span class="draw-menu-label">{group.label}</span><div>{group.tools.filter(([id]) => enabled(id)).map(([id,label]) => <ToolButton tool={id} label={label} initial={config.initialTool}/>)}{group.icon === 'polygon' && <button type="button" class="draw-icon" id="draw-radius-open" aria-label="Exact radius" data-tip="Exact radius"><Icon name="radius"/></button>}</div></div>
+      </details>)}
+      {enabled('eraser') && <ToolButton tool="eraser" label="Eraser" initial={config.initialTool}/>}
+    </div>
+    <aside id="draw-panel" class="draw-panel draw-surface" aria-labelledby="draw-panel-title" hidden>
+      <header><h2 id="draw-panel-title">Properties</h2><button type="button" id="draw-panel-close" class="draw-icon" data-close-panel aria-label="Close properties"><Icon name="close"/></button></header>
+      <div class="draw-panel-body">
+        <section id="draw-preferences">
+          <label class="draw-check">Keep drawing tool active<input id="draw-keep" type="checkbox" checked /></label>
+          <label class="draw-check">Smart snapping<input data-snap="Smart" type="checkbox" checked /></label>
+          <label class="draw-check" id="continue-setting">Continue last line<input data-snap="Continue" type="checkbox" /></label>
+          <details><summary>Snap targets</summary>
+            {['Endpoint','Vertex','Edge','Midpoint','Intersection','Center','Boundary','Tangent'].map(k=><label class="draw-check">{k==='Tangent'?'Snap circles to tangency':k==='Boundary'?'Circle boundaries':k==='Edge'?'Edges (snap sides)':k+'s'}<input type="checkbox" data-snap={k} checked={k!=='Tangent'}/></label>)}
+            <p>Hold Alt to bypass snapping. Drag to pan. Distances follow drawn segments, not roads.</p>
+          </details>
+          <label>Distance units<select id="style-distance">{['meters','kilometers','miles','feet','yards'].map(u=><option>{u}</option>)}</select></label>
+          <button type="button" id="draw-reset">Reset tool style</button>
+        </section>
+        <p id="draw-property-hint" class="draw-muted">Choose a tool or select a feature to customize its style.</p>
+        <button id="exact-edit" type="button" hidden>Enter exact radius</button>
+        <fieldset id="object-rotation" class="draw-property-section" hidden>
+          <legend>Object rotation</legend>
+          <label>Angle in degrees <input type="number" id="object-angle" step="any" /></label>
+          <small>Clockwise from the initial orientation. The map stays fixed.</small>
+          <div class="angle-actions">
+            <button type="button" data-turn="-90">−90°</button><button type="button" data-turn="-15">−15°</button>
+            <button type="button" data-turn="15">+15°</button><button type="button" data-turn="90">+90°</button>
+            <button type="button" data-turn="reset">Reset</button>
+          </div>
+          <label><input type="checkbox" role="switch" id="angle-snap" /> Snap rotation angles</label>
+          <label>Increment <select id="angle-step">{[5,15,30,45,90].map(n=><option value={n} selected={n===15}>{n}°</option>)}</select></label>
+          <label><input type="checkbox" role="switch" id="map-aligned" /> Turn with map bearing</label>
+        </fieldset>
+        <form id="draw-properties" hidden>
+          <div id="draw-property-fields"></div>
+          <p id="draw-property-error" role="status"></p>
+          <button type="submit" class="draw-apply">Apply properties</button>
+          <details id="draw-feature-actions"><summary>Feature actions</summary><div class="draw-action-list">
+            <button type="button" id="draw-duplicate">Duplicate</button><button type="button" id="draw-delete">Delete</button><button type="button" id="draw-up">Move up</button><button type="button" id="draw-down">Move down</button><button type="button" id="draw-locate-feature">Zoom to feature</button>
+          </div></details>
+        </form>
+        <p id="draw-measurements"></p>
+      </div>
+    </aside>
+    <aside id="draw-layers-panel" class="draw-panel draw-surface" aria-labelledby="draw-layers-title" hidden>
+      <header><h2 id="draw-layers-title">Layers <span id="draw-feature-count">0</span></h2><button type="button" class="draw-icon" data-close-panel aria-label="Close layers"><Icon name="close"/></button></header>
+      <div class="draw-panel-body"><label class="draw-sr" for="draw-filter">Filter names or groups</label><input id="draw-filter" type="search" placeholder="Filter names or groups…" autocomplete="off"/><p id="draw-empty" class="draw-empty">Your map starts here.<br/>Choose a drawing tool to add your first feature.</p><div id="draw-layers" aria-label="Map features"></div></div>
+    </aside>
+    <aside id="draw-settings-panel" class="draw-panel draw-surface" aria-labelledby="draw-settings-title" hidden>
+      <header><h2 id="draw-settings-title">Map tools</h2><button type="button" class="draw-icon" data-close-panel aria-label="Close map tools"><Icon name="close"/></button></header>
+      <div class="draw-panel-body"><GeographicTools/></div>
+    </aside>
+    <aside id="draw-legend-panel" class="draw-panel draw-surface" aria-label="Legend panel" hidden>
+      <header><h2>Legend</h2><button type="button" class="draw-icon" data-close-panel aria-label="Close legend"><Icon name="close"/></button></header>
+      <div class="draw-panel-body"><section id="draw-legend" class="draw-legend" aria-label="Map legend"><h3>Map legend</h3><ul><li>Visible features will appear here.</li></ul></section><div id="draw-legend-settings-slot"></div></div>
+    </aside>
+    <div class="draw-bottom-left"><button type="button" class="draw-surface" id="draw-layers-toggle" data-panel="draw-layers-panel" aria-controls="draw-layers-panel" aria-expanded="false"><Icon name="layers"/>Layers</button><button type="button" class="draw-icon draw-surface" data-panel="draw-settings-panel" aria-label="Map tools" data-tip="Measurements & map tools"><Icon name="settings"/></button></div>
+    <div class="draw-bottom-right"><button type="button" class="draw-surface" data-panel="draw-legend-panel" aria-expanded="false" aria-controls="draw-legend-panel"><Icon name="legend"/>Legend</button></div>
+    <div class="draw-navigation draw-surface">
+      <button type="button" id="draw-fullscreen" class="draw-icon" aria-label="Fullscreen editor" data-tip="Fullscreen editor"><Icon name="fullscreen"/></button>
+      <button type="button" id="draw-fit" class="draw-icon" aria-label="Fit drawings" data-tip="Fit drawings"><Icon name="fit"/></button>
+      <button type="button" id="draw-location" class="draw-icon" aria-label="Use my location" data-tip="Use my location"><Icon name="location"/></button>
+      <details class="draw-menu draw-style-menu"><summary aria-label="Map style" data-tip="Map style"><Icon name="layers"/></summary><div class="draw-menu-items draw-surface"><label>Map style<select id="draw-style"><option value="streets">Street</option><option value="bright">Bright</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></details>
+    </div>
+    <p id="draw-instructions" class="draw-instructions draw-surface" role="status">Drag the map to move around.</p>
+  </div>
+  <div class="draw-statusbar"><p id="draw-status" role="status" aria-live="polite">Loading drawing tools…</p><p id="draw-local-status" role="status">Checking browser draft…</p></div>
+  <details class="draw-help"><summary>About drafts &amp; measurements</summary><p>Drafts stay in this browser and can be lost when browser data is cleared. Download a project backup to keep a copy. Basemap tiles require an internet connection.</p><p>Measurements are estimates, not professional surveys or legal property boundaries. Drawn paths show direct distances, not road routes.</p></details>
+  <noscript>Enable JavaScript to draw on the map.</noscript>
+  <dialog id="radius-dialog" aria-labelledby="exact-title">
+    <h2 id="exact-title">Enter exact radius</h2>
+    <form id="radius-edit">
+      <label>Radius<input name="value" type="number" step="any" required /></label>
+      <label>Units<select name="unit">{['meters','kilometers','miles','feet','yards'].map(unit=><option>{unit}</option>)}</select></label>
+      <button type="submit" class="draw-primary">Apply radius</button>
+      <button type="button" id="radius-cancel">Cancel</button>
+    </form>
+  </dialog>
+  <FileDialogs/><SharingDialog/>
+  <dialog id="mm-verification" aria-labelledby="draw-verify-title"><h2 id="draw-verify-title">Verify to continue</h2><div id="mm-turnstile"></div><form method="dialog"><button>Cancel</button></form></dialog>
+</section>
+<script>
+  import { startEditor } from '../../lib/drawing/editor';
+  startEditor().catch(() => { document.querySelector('#draw-status')!.textContent = 'The drawing editor could not load. Reload the page in a browser with WebGL enabled.'; });
+</script>

@@ -6,7 +6,7 @@ export const endpoint = 'https://api.indexnow.org/indexnow';
 
 const reserved = new Set([
   'account', 'admin', 'administrator', 'api', 'assets', 'auth', 'cms', 'dashboard', 'draft', 'drafts',
-  'embed', 'internal', 'login', 'logout', 'map', 'map-viewer', 'preview',
+  'embed', 'internal', 'login', 'logout', 'map', 'map-viewer', 'drawing', 'drawing-embed', 'drawing-viewer', 'preview',
   'private', 'recover', 'recovery', 'search', 'settings', 'signin', 'sign-in', 'signup', 'staging',
   'wp-admin', 'wp-json', 'wp-login',
 ]);

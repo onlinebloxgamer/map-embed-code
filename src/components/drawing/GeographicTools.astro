@@ -1,0 +1,31 @@
+---
+import { TEMPLATE_NAMES } from '../../lib/drawing/templates';
+const distances = ['meters', 'kilometers', 'miles', 'feet', 'yards'];
+const areas = ['square-meters', 'square-kilometers', 'square-feet', 'square-miles', 'acres', 'hectares'];
+---
+<details><summary>Measurement units</summary><label>Distance <select id="draw-distance-unit">{distances.map(u => <option value={u} selected={u === 'kilometers'}>{u}</option>)}</select></label><label>Area <select id="draw-area-unit">{areas.map(u => <option value={u} selected={u === 'square-kilometers'}>{u.replaceAll('-', ' ')}</option>)}</select></label><details><summary>Individual segments</summary><p id="draw-segments">Select a line or polygon.</p></details></details>
+<details id="draw-radius-tools"><summary>Exact radius &amp; concentric circles</summary>
+  <form id="draw-radius-form">
+    <label>Center latitude <input name="lat" type="number" min="-85" max="85" step="any" value="0" required /></label>
+    <label>Center longitude <input name="lng" type="number" min="-180" max="180" step="any" value="0" required /></label>
+    <button type="button" id="draw-radius-center">Use map center</button><button type="button" id="draw-radius-pick">Pick center on map</button>
+    <p>Search for a place or use your location above to set the center.</p>
+    <label>Radii, separated by commas <input name="radii" value="5, 10, 20" maxlength="100" required autocomplete="off" /></label>
+    <label>Units <select name="unit">{distances.map(u => <option value={u} selected={u === 'kilometers'}>{u}</option>)}</select></label>
+    <details><summary>Radius style</summary>
+      <label class="draw-check">Use custom colors<input name="custom" type="checkbox" /></label>
+      <label>Outline<input type="color" name="radius-stroke" value="#2461ae"/></label>
+      <label>Fill<input type="color" name="radius-fill" value="#2461ae"/></label>
+      <label>Width (px)<input type="number" name="radius-strokeWidth" min="1" max="30" value="3"/></label>
+      <button type="button" id="reset-radius-style">Reset radius style</button>
+    </details>
+    <button type="submit">Add radius circles</button>
+  </form>
+</details>
+<details><summary>Legend settings</summary><form id="draw-legend-form"><label>Legend title <input name="title" value="Map legend" maxlength="120" /></label><label class="draw-check"><input name="show" type="checkbox" checked /> Show legend</label><p>Reorder features to reorder the legend. Use a feature’s legend checkbox to hide its entry.</p><button type="submit">Apply legend</button></form></details>
+<details><summary>Service area checker</summary>
+  <form id="draw-checker-settings"><label class="draw-check"><input name="enabled" type="checkbox" /> Enable checking</label><label>Inside message <input name="inside" value="Inside service area" maxlength="200" /></label><label>Outside message <input name="outside" value="Outside service area" maxlength="200" /></label><button type="submit">Apply checker settings</button></form>
+  <form id="draw-checker-form"><label>Test latitude <input name="lat" type="number" min="-90" max="90" step="any" value="0" required /></label><label>Test longitude <input name="lng" type="number" min="-180" max="180" step="any" value="0" required /></label><button type="submit">Check coordinates</button></form>
+  <p>When enabled, selecting an address search result also checks coverage. All matching visible polygons are reported.</p><p id="draw-checker-result" role="status">Checking is disabled.</p>
+</details>
+<details><summary>Optional starter templates</summary><form id="draw-template-form"><label>Example <select name="template">{TEMPLATE_NAMES.map(name => <option>{name}</option>)}</select></label><p>Examples are added near the current map center. They are illustrative, not real boundaries or verified routes.</p><button type="submit">Add example features</button></form></details>

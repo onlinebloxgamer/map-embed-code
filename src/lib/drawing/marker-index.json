@@ -1,0 +1,3086 @@
+[
+ [
+  "map-marker",
+  "Location pin",
+  "Basic symbols",
+  "map-marker "
+ ],
+ [
+  "star",
+  "Star",
+  "Basic symbols",
+  "star "
+ ],
+ [
+  "flag",
+  "Flag",
+  "Basic symbols",
+  "flag "
+ ],
+ [
+  "heart",
+  "Heart",
+  "Basic symbols",
+  "heart "
+ ],
+ [
+  "information",
+  "Information",
+  "Basic symbols",
+  "information "
+ ],
+ [
+  "alert",
+  "Alert",
+  "Basic symbols",
+  "alert "
+ ],
+ [
+  "check",
+  "Check",
+  "Basic symbols",
+  "check "
+ ],
+ [
+  "close",
+  "Cross",
+  "Basic symbols",
+  "close "
+ ],
+ [
+  "camera",
+  "Camera",
+  "Basic symbols",
+  "camera "
+ ],
+ [
+  "compass",
+  "Compass",
+  "Basic symbols",
+  "compass "
+ ],
+ [
+  "clock",
+  "Clock",
+  "Basic symbols",
+  "clock "
+ ],
+ [
+  "target",
+  "Target",
+  "Basic symbols",
+  "target "
+ ],
+ [
+  "bookmark",
+  "Bookmark",
+  "Basic symbols",
+  "bookmark "
+ ],
+ [
+  "circle",
+  "Circle",
+  "Basic symbols",
+  "circle "
+ ],
+ [
+  "square",
+  "Square",
+  "Basic symbols",
+  "square "
+ ],
+ [
+  "triangle",
+  "Triangle",
+  "Basic symbols",
+  "triangle "
+ ],
+ [
+  "diamond",
+  "Diamond",
+  "Basic symbols",
+  "diamond "
+ ],
+ [
+  "home-map-marker",
+  "Home map marker",
+  "Basic symbols",
+  "home-map-marker "
+ ],
+ [
+  "map-marker-check",
+  "Map marker check",
+  "Basic symbols",
+  "map-marker-check "
+ ],
+ [
+  "map-search",
+  "Map search",
+  "Basic symbols",
+  "map-search "
+ ],
+ [
+  "map-legend",
+  "Map legend",
+  "Basic symbols",
+  "map-legend "
+ ],
+ [
+  "crosshairs-gps",
+  "Crosshairs gps",
+  "Basic symbols",
+  "crosshairs-gps "
+ ],
+ [
+  "sign-direction",
+  "Sign direction",
+  "Basic symbols",
+  "sign-direction "
+ ],
+ [
+  "map-marker-radius",
+  "Map marker radius",
+  "Basic symbols",
+  "map-marker-radius "
+ ],
+ [
+  "navigation",
+  "Navigation",
+  "Basic symbols",
+  "navigation "
+ ],
+ [
+  "eye",
+  "Eye",
+  "Basic symbols",
+  "eye "
+ ],
+ [
+  "bell",
+  "Bell",
+  "Basic symbols",
+  "bell "
+ ],
+ [
+  "help-circle",
+  "Help circle",
+  "Basic symbols",
+  "help-circle "
+ ],
+ [
+  "plus",
+  "Plus",
+  "Basic symbols",
+  "plus "
+ ],
+ [
+  "minus",
+  "Minus",
+  "Basic symbols",
+  "minus "
+ ],
+ [
+  "paw",
+  "Paw",
+  "Basic symbols",
+  "paw "
+ ],
+ [
+  "car",
+  "Car",
+  "Transportation",
+  "car "
+ ],
+ [
+  "bus",
+  "Bus",
+  "Transportation",
+  "bus "
+ ],
+ [
+  "truck",
+  "Truck",
+  "Transportation",
+  "truck delivery logistics freight "
+ ],
+ [
+  "taxi",
+  "Taxi",
+  "Transportation",
+  "taxi "
+ ],
+ [
+  "motorbike",
+  "Motorbike",
+  "Transportation",
+  "motorbike "
+ ],
+ [
+  "bicycle",
+  "Bicycle",
+  "Transportation",
+  "bicycle bike cycling "
+ ],
+ [
+  "train",
+  "Train",
+  "Transportation",
+  "train "
+ ],
+ [
+  "train-car",
+  "Railway carriage",
+  "Transportation",
+  "train-car "
+ ],
+ [
+  "airport",
+  "Airport",
+  "Transportation",
+  "airport "
+ ],
+ [
+  "airplane",
+  "Airplane",
+  "Transportation",
+  "airplane "
+ ],
+ [
+  "helicopter",
+  "Helicopter",
+  "Transportation",
+  "helicopter "
+ ],
+ [
+  "ferry",
+  "Ferry",
+  "Transportation",
+  "ferry "
+ ],
+ [
+  "sail-boat",
+  "Sail boat",
+  "Transportation",
+  "sail-boat "
+ ],
+ [
+  "anchor",
+  "Port",
+  "Transportation",
+  "anchor "
+ ],
+ [
+  "parking",
+  "Parking",
+  "Transportation",
+  "parking "
+ ],
+ [
+  "gas-station",
+  "Gas station",
+  "Transportation",
+  "gas-station "
+ ],
+ [
+  "ev-station",
+  "Ev station",
+  "Transportation",
+  "ev-station "
+ ],
+ [
+  "subway",
+  "Subway",
+  "Transportation",
+  "subway "
+ ],
+ [
+  "tram",
+  "Tram",
+  "Transportation",
+  "tram "
+ ],
+ [
+  "bridge",
+  "Bridge",
+  "Transportation",
+  "bridge "
+ ],
+ [
+  "gondola",
+  "Cable car",
+  "Transportation",
+  "gondola "
+ ],
+ [
+  "car-electric",
+  "Car electric",
+  "Transportation",
+  "car-electric "
+ ],
+ [
+  "car-wrench",
+  "Car wrench",
+  "Transportation",
+  "car-wrench "
+ ],
+ [
+  "scooter",
+  "Scooter",
+  "Transportation",
+  "scooter "
+ ],
+ [
+  "truck-delivery",
+  "Truck delivery",
+  "Transportation",
+  "truck-delivery "
+ ],
+ [
+  "van-passenger",
+  "Van passenger",
+  "Transportation",
+  "van-passenger "
+ ],
+ [
+  "car-wash",
+  "Car wash",
+  "Transportation",
+  "car-wash "
+ ],
+ [
+  "traffic-light",
+  "Traffic light",
+  "Transportation",
+  "traffic-light "
+ ],
+ [
+  "road-variant",
+  "Road variant",
+  "Transportation",
+  "road-variant "
+ ],
+ [
+  "tunnel",
+  "Tunnel",
+  "Transportation",
+  "tunnel "
+ ],
+ [
+  "highway",
+  "Highway",
+  "Transportation",
+  "highway "
+ ],
+ [
+  "home",
+  "Home",
+  "Buildings",
+  "home "
+ ],
+ [
+  "office-building",
+  "Office building",
+  "Buildings",
+  "office-building "
+ ],
+ [
+  "domain",
+  "Apartment",
+  "Buildings",
+  "domain "
+ ],
+ [
+  "hospital",
+  "Hospital",
+  "Buildings",
+  "hospital medical health clinic "
+ ],
+ [
+  "school",
+  "School",
+  "Buildings",
+  "school "
+ ],
+ [
+  "town-hall",
+  "Government",
+  "Buildings",
+  "town-hall "
+ ],
+ [
+  "bed",
+  "Hotel",
+  "Buildings",
+  "bed "
+ ],
+ [
+  "warehouse",
+  "Warehouse",
+  "Buildings",
+  "warehouse delivery logistics freight "
+ ],
+ [
+  "factory",
+  "Factory",
+  "Buildings",
+  "factory delivery logistics freight "
+ ],
+ [
+  "library",
+  "Library",
+  "Buildings",
+  "library "
+ ],
+ [
+  "church",
+  "Church",
+  "Buildings",
+  "church "
+ ],
+ [
+  "mosque",
+  "Mosque",
+  "Buildings",
+  "mosque "
+ ],
+ [
+  "temple-hindu",
+  "Temple hindu",
+  "Buildings",
+  "temple-hindu "
+ ],
+ [
+  "synagogue",
+  "Synagogue",
+  "Buildings",
+  "synagogue "
+ ],
+ [
+  "shopping",
+  "Shopping center",
+  "Buildings",
+  "shopping "
+ ],
+ [
+  "stadium",
+  "Stadium",
+  "Buildings",
+  "stadium "
+ ],
+ [
+  "bank",
+  "Bank",
+  "Buildings",
+  "bank "
+ ],
+ [
+  "city",
+  "City",
+  "Buildings",
+  "city "
+ ],
+ [
+  "castle",
+  "Castle",
+  "Buildings",
+  "castle "
+ ],
+ [
+  "barn",
+  "Barn",
+  "Buildings",
+  "barn "
+ ],
+ [
+  "garage",
+  "Garage",
+  "Buildings",
+  "garage "
+ ],
+ [
+  "lighthouse",
+  "Lighthouse",
+  "Buildings",
+  "lighthouse "
+ ],
+ [
+  "storefront",
+  "Storefront",
+  "Buildings",
+  "storefront "
+ ],
+ [
+  "home-city",
+  "Home city",
+  "Buildings",
+  "home-city "
+ ],
+ [
+  "tower-fire",
+  "Tower fire",
+  "Buildings",
+  "tower-fire "
+ ],
+ [
+  "silverware-fork-knife",
+  "Restaurant",
+  "Food and shopping",
+  "silverware-fork-knife "
+ ],
+ [
+  "coffee",
+  "Café",
+  "Food and shopping",
+  "coffee coffee cafe "
+ ],
+ [
+  "bread-slice",
+  "Bakery",
+  "Food and shopping",
+  "bread-slice "
+ ],
+ [
+  "basket",
+  "Supermarket",
+  "Food and shopping",
+  "basket "
+ ],
+ [
+  "cart",
+  "Cart",
+  "Food and shopping",
+  "cart "
+ ],
+ [
+  "food",
+  "Fast food",
+  "Food and shopping",
+  "food "
+ ],
+ [
+  "pizza",
+  "Pizza",
+  "Food and shopping",
+  "pizza "
+ ],
+ [
+  "ice-cream",
+  "Ice cream",
+  "Food and shopping",
+  "ice-cream "
+ ],
+ [
+  "truck-fast",
+  "Truck fast",
+  "Food and shopping",
+  "truck-fast "
+ ],
+ [
+  "store",
+  "Market",
+  "Food and shopping",
+  "store "
+ ],
+ [
+  "baguette",
+  "Baguette",
+  "Food and shopping",
+  "baguette "
+ ],
+ [
+  "cake",
+  "Cake",
+  "Food and shopping",
+  "cake "
+ ],
+ [
+  "hamburger",
+  "Hamburger",
+  "Food and shopping",
+  "hamburger "
+ ],
+ [
+  "glass-wine",
+  "Glass wine",
+  "Food and shopping",
+  "glass-wine "
+ ],
+ [
+  "glass-cocktail",
+  "Glass cocktail",
+  "Food and shopping",
+  "glass-cocktail "
+ ],
+ [
+  "beer",
+  "Beer",
+  "Food and shopping",
+  "beer "
+ ],
+ [
+  "food-apple",
+  "Food apple",
+  "Food and shopping",
+  "food-apple "
+ ],
+ [
+  "fish",
+  "Fish",
+  "Food and shopping",
+  "fish "
+ ],
+ [
+  "silverware-variant",
+  "Silverware variant",
+  "Food and shopping",
+  "silverware-variant "
+ ],
+ [
+  "tea",
+  "Tea",
+  "Food and shopping",
+  "tea "
+ ],
+ [
+  "chef-hat",
+  "Chef hat",
+  "Food and shopping",
+  "chef-hat "
+ ],
+ [
+  "popcorn",
+  "Popcorn",
+  "Food and shopping",
+  "popcorn "
+ ],
+ [
+  "noodles",
+  "Noodles",
+  "Food and shopping",
+  "noodles "
+ ],
+ [
+  "food-croissant",
+  "Food croissant",
+  "Food and shopping",
+  "food-croissant "
+ ],
+ [
+  "fruit-cherries",
+  "Fruit cherries",
+  "Food and shopping",
+  "fruit-cherries "
+ ],
+ [
+  "cupcake",
+  "Cupcake",
+  "Food and shopping",
+  "cupcake "
+ ],
+ [
+  "bottle-soda",
+  "Bottle soda",
+  "Food and shopping",
+  "bottle-soda "
+ ],
+ [
+  "cash-register",
+  "Cash register",
+  "Food and shopping",
+  "cash-register "
+ ],
+ [
+  "beach",
+  "Beach",
+  "Travel and tourism",
+  "beach "
+ ],
+ [
+  "tent",
+  "Tent",
+  "Travel and tourism",
+  "tent "
+ ],
+ [
+  "home-roof",
+  "Cabin",
+  "Travel and tourism",
+  "home-roof "
+ ],
+ [
+  "image-filter-hdr",
+  "Mountain",
+  "Travel and tourism",
+  "image-filter-hdr "
+ ],
+ [
+  "hiking",
+  "Hiking",
+  "Travel and tourism",
+  "hiking "
+ ],
+ [
+  "binoculars",
+  "Viewpoint",
+  "Travel and tourism",
+  "binoculars "
+ ],
+ [
+  "camera-burst",
+  "Camera burst",
+  "Travel and tourism",
+  "camera-burst "
+ ],
+ [
+  "pillar",
+  "Monument",
+  "Travel and tourism",
+  "pillar "
+ ],
+ [
+  "bag-suitcase",
+  "Suitcase",
+  "Travel and tourism",
+  "bag-suitcase "
+ ],
+ [
+  "telescope",
+  "Telescope",
+  "Travel and tourism",
+  "telescope "
+ ],
+ [
+  "island",
+  "Island",
+  "Travel and tourism",
+  "island "
+ ],
+ [
+  "map",
+  "Map",
+  "Travel and tourism",
+  "map "
+ ],
+ [
+  "train-variant",
+  "Train variant",
+  "Travel and tourism",
+  "train-variant "
+ ],
+ [
+  "passport",
+  "Passport",
+  "Travel and tourism",
+  "passport "
+ ],
+ [
+  "palm-tree",
+  "Palm tree",
+  "Travel and tourism",
+  "palm-tree "
+ ],
+ [
+  "caravan",
+  "Caravan",
+  "Travel and tourism",
+  "caravan "
+ ],
+ [
+  "hot-tub",
+  "Hot tub",
+  "Travel and tourism",
+  "hot-tub "
+ ],
+ [
+  "pool",
+  "Pool",
+  "Travel and tourism",
+  "pool "
+ ],
+ [
+  "bed-king",
+  "Bed king",
+  "Travel and tourism",
+  "bed-king "
+ ],
+ [
+  "ticket-percent",
+  "Ticket percent",
+  "Travel and tourism",
+  "ticket-percent "
+ ],
+ [
+  "airballoon",
+  "Airballoon",
+  "Travel and tourism",
+  "airballoon "
+ ],
+ [
+  "sail-boat-sink",
+  "Sail boat sink",
+  "Travel and tourism",
+  "sail-boat-sink "
+ ],
+ [
+  "sunglasses",
+  "Sunglasses",
+  "Travel and tourism",
+  "sunglasses "
+ ],
+ [
+  "ski",
+  "Ski",
+  "Travel and tourism",
+  "ski "
+ ],
+ [
+  "tree",
+  "Tree",
+  "Nature and geography",
+  "tree "
+ ],
+ [
+  "forest",
+  "Forest",
+  "Nature and geography",
+  "forest "
+ ],
+ [
+  "volcano",
+  "Volcano",
+  "Nature and geography",
+  "volcano "
+ ],
+ [
+  "waterfall",
+  "Waterfall",
+  "Nature and geography",
+  "waterfall "
+ ],
+ [
+  "waves",
+  "Ocean",
+  "Nature and geography",
+  "waves "
+ ],
+ [
+  "water",
+  "Lake",
+  "Nature and geography",
+  "water "
+ ],
+ [
+  "water-outline",
+  "River",
+  "Nature and geography",
+  "water-outline "
+ ],
+ [
+  "flower",
+  "Garden",
+  "Nature and geography",
+  "flower "
+ ],
+ [
+  "pine-tree",
+  "Park",
+  "Nature and geography",
+  "pine-tree "
+ ],
+ [
+  "rabbit",
+  "Wildlife",
+  "Nature and geography",
+  "rabbit "
+ ],
+ [
+  "tractor",
+  "Farm",
+  "Nature and geography",
+  "tractor "
+ ],
+ [
+  "cactus",
+  "Desert",
+  "Nature and geography",
+  "cactus "
+ ],
+ [
+  "leaf",
+  "Leaf",
+  "Nature and geography",
+  "leaf "
+ ],
+ [
+  "sprout",
+  "Sprout",
+  "Nature and geography",
+  "sprout "
+ ],
+ [
+  "weather-sunny",
+  "Weather sunny",
+  "Nature and geography",
+  "weather-sunny "
+ ],
+ [
+  "weather-pouring",
+  "Weather pouring",
+  "Nature and geography",
+  "weather-pouring "
+ ],
+ [
+  "weather-snowy",
+  "Weather snowy",
+  "Nature and geography",
+  "weather-snowy "
+ ],
+ [
+  "weather-windy",
+  "Weather windy",
+  "Nature and geography",
+  "weather-windy "
+ ],
+ [
+  "weather-lightning",
+  "Weather lightning",
+  "Nature and geography",
+  "weather-lightning "
+ ],
+ [
+  "weather-cloudy",
+  "Weather cloudy",
+  "Nature and geography",
+  "weather-cloudy "
+ ],
+ [
+  "bird",
+  "Bird",
+  "Nature and geography",
+  "bird "
+ ],
+ [
+  "dog",
+  "Dog",
+  "Nature and geography",
+  "dog "
+ ],
+ [
+  "horse",
+  "Horse",
+  "Nature and geography",
+  "horse "
+ ],
+ [
+  "cow",
+  "Cow",
+  "Nature and geography",
+  "cow "
+ ],
+ [
+  "duck",
+  "Duck",
+  "Nature and geography",
+  "duck "
+ ],
+ [
+  "butterfly",
+  "Butterfly",
+  "Nature and geography",
+  "butterfly "
+ ],
+ [
+  "bee",
+  "Bee",
+  "Nature and geography",
+  "bee "
+ ],
+ [
+  "shark",
+  "Shark",
+  "Nature and geography",
+  "shark "
+ ],
+ [
+  "dolphin",
+  "Dolphin",
+  "Nature and geography",
+  "dolphin "
+ ],
+ [
+  "elephant",
+  "Elephant",
+  "Nature and geography",
+  "elephant "
+ ],
+ [
+  "mushroom",
+  "Mushroom",
+  "Nature and geography",
+  "mushroom "
+ ],
+ [
+  "earth",
+  "Earth",
+  "Nature and geography",
+  "earth "
+ ],
+ [
+  "seed",
+  "Seed",
+  "Nature and geography",
+  "seed "
+ ],
+ [
+  "medical-bag",
+  "First aid",
+  "Public services",
+  "medical-bag medical health clinic "
+ ],
+ [
+  "police-badge",
+  "Police badge",
+  "Public services",
+  "police-badge "
+ ],
+ [
+  "fire-truck",
+  "Fire truck",
+  "Public services",
+  "fire-truck "
+ ],
+ [
+  "atm",
+  "Atm",
+  "Public services",
+  "atm "
+ ],
+ [
+  "email",
+  "Post office",
+  "Public services",
+  "email "
+ ],
+ [
+  "human-male-female",
+  "Restroom",
+  "Public services",
+  "human-male-female "
+ ],
+ [
+  "cup-water",
+  "Drinking water",
+  "Public services",
+  "cup-water "
+ ],
+ [
+  "battery-charging",
+  "Battery charging",
+  "Public services",
+  "battery-charging "
+ ],
+ [
+  "ambulance",
+  "Ambulance",
+  "Public services",
+  "ambulance medical health clinic "
+ ],
+ [
+  "hospital-box",
+  "Hospital box",
+  "Public services",
+  "hospital-box medical health clinic "
+ ],
+ [
+  "doctor",
+  "Doctor",
+  "Public services",
+  "doctor medical health clinic "
+ ],
+ [
+  "stethoscope",
+  "Stethoscope",
+  "Public services",
+  "stethoscope medical health clinic "
+ ],
+ [
+  "tooth",
+  "Tooth",
+  "Public services",
+  "tooth medical health clinic "
+ ],
+ [
+  "recycle",
+  "Recycle",
+  "Public services",
+  "recycle "
+ ],
+ [
+  "trash-can",
+  "Trash can",
+  "Public services",
+  "trash-can "
+ ],
+ [
+  "fire-hydrant",
+  "Fire hydrant",
+  "Public services",
+  "fire-hydrant "
+ ],
+ [
+  "wifi",
+  "Wifi",
+  "Public services",
+  "wifi "
+ ],
+ [
+  "phone",
+  "Phone",
+  "Public services",
+  "phone "
+ ],
+ [
+  "police-station",
+  "Police station",
+  "Public services",
+  "police-station "
+ ],
+ [
+  "fire-station",
+  "Fire station",
+  "Public services",
+  "fire-station "
+ ],
+ [
+  "prescription",
+  "Prescription",
+  "Public services",
+  "prescription medical health clinic "
+ ],
+ [
+  "pill",
+  "Pill",
+  "Public services",
+  "pill medical health clinic "
+ ],
+ [
+  "shield-account",
+  "Shield account",
+  "Public services",
+  "shield-account "
+ ],
+ [
+  "water-pump",
+  "Water pump",
+  "Public services",
+  "water-pump "
+ ],
+ [
+  "solar-power",
+  "Solar power",
+  "Public services",
+  "solar-power "
+ ],
+ [
+  "wheelchair",
+  "Wheelchair",
+  "Public services",
+  "wheelchair "
+ ],
+ [
+  "car-emergency",
+  "Car emergency",
+  "Public services",
+  "car-emergency "
+ ],
+ [
+  "cricket",
+  "Cricket",
+  "Sports and recreation",
+  "cricket "
+ ],
+ [
+  "soccer",
+  "Soccer",
+  "Sports and recreation",
+  "soccer soccer football "
+ ],
+ [
+  "basketball",
+  "Basketball",
+  "Sports and recreation",
+  "basketball "
+ ],
+ [
+  "tennis",
+  "Tennis",
+  "Sports and recreation",
+  "tennis "
+ ],
+ [
+  "swim",
+  "Swim",
+  "Sports and recreation",
+  "swim "
+ ],
+ [
+  "bike",
+  "Cycling",
+  "Sports and recreation",
+  "bike bike cycling "
+ ],
+ [
+  "run",
+  "Running",
+  "Sports and recreation",
+  "run "
+ ],
+ [
+  "dumbbell",
+  "Gym",
+  "Sports and recreation",
+  "dumbbell "
+ ],
+ [
+  "golf",
+  "Golf",
+  "Sports and recreation",
+  "golf "
+ ],
+ [
+  "slide",
+  "Playground",
+  "Sports and recreation",
+  "slide "
+ ],
+ [
+  "baseball",
+  "Baseball",
+  "Sports and recreation",
+  "baseball "
+ ],
+ [
+  "volleyball",
+  "Volleyball",
+  "Sports and recreation",
+  "volleyball "
+ ],
+ [
+  "badminton",
+  "Badminton",
+  "Sports and recreation",
+  "badminton "
+ ],
+ [
+  "skateboard",
+  "Skateboard",
+  "Sports and recreation",
+  "skateboard "
+ ],
+ [
+  "snowboard",
+  "Snowboard",
+  "Sports and recreation",
+  "snowboard "
+ ],
+ [
+  "rowing",
+  "Rowing",
+  "Sports and recreation",
+  "rowing "
+ ],
+ [
+  "table-tennis",
+  "Table tennis",
+  "Sports and recreation",
+  "table-tennis "
+ ],
+ [
+  "roller-skate",
+  "Roller skate",
+  "Sports and recreation",
+  "roller-skate "
+ ],
+ [
+  "bowling",
+  "Bowling",
+  "Sports and recreation",
+  "bowling "
+ ],
+ [
+  "hockey-sticks",
+  "Hockey sticks",
+  "Sports and recreation",
+  "hockey-sticks "
+ ],
+ [
+  "baseball-bat",
+  "Baseball bat",
+  "Sports and recreation",
+  "baseball-bat "
+ ],
+ [
+  "chess-knight",
+  "Chess knight",
+  "Sports and recreation",
+  "chess-knight "
+ ],
+ [
+  "yoga",
+  "Yoga",
+  "Sports and recreation",
+  "yoga "
+ ],
+ [
+  "football",
+  "Football",
+  "Sports and recreation",
+  "football "
+ ],
+ [
+  "basketball-hoop",
+  "Basketball court",
+  "Sports and recreation",
+  "basketball-hoop "
+ ],
+ [
+  "stadium-variant",
+  "Stadium variant",
+  "Sports and recreation",
+  "stadium-variant "
+ ],
+ [
+  "package-variant-closed",
+  "Package variant closed",
+  "Business and logistics",
+  "package-variant-closed delivery logistics freight "
+ ],
+ [
+  "package-variant",
+  "Package variant",
+  "Business and logistics",
+  "package-variant delivery logistics freight "
+ ],
+ [
+  "office-building-marker",
+  "Headquarters",
+  "Business and logistics",
+  "office-building-marker delivery logistics freight "
+ ],
+ [
+  "wrench",
+  "Wrench",
+  "Business and logistics",
+  "wrench delivery logistics freight "
+ ],
+ [
+  "package-up",
+  "Pickup point",
+  "Business and logistics",
+  "package-up delivery logistics freight "
+ ],
+ [
+  "package-down",
+  "Drop-off point",
+  "Business and logistics",
+  "package-down delivery logistics freight "
+ ],
+ [
+  "crane",
+  "Construction",
+  "Business and logistics",
+  "crane delivery logistics freight "
+ ],
+ [
+  "briefcase",
+  "Briefcase",
+  "Business and logistics",
+  "briefcase delivery logistics freight "
+ ],
+ [
+  "forklift",
+  "Forklift",
+  "Business and logistics",
+  "forklift delivery logistics freight "
+ ],
+ [
+  "truck-cargo-container",
+  "Truck cargo container",
+  "Business and logistics",
+  "truck-cargo-container delivery logistics freight "
+ ],
+ [
+  "hard-hat",
+  "Hard hat",
+  "Business and logistics",
+  "hard-hat delivery logistics freight "
+ ],
+ [
+  "tools",
+  "Tools",
+  "Business and logistics",
+  "tools delivery logistics freight "
+ ],
+ [
+  "hammer-wrench",
+  "Hammer wrench",
+  "Business and logistics",
+  "hammer-wrench delivery logistics freight "
+ ],
+ [
+  "hammer-screwdriver",
+  "Hammer screwdriver",
+  "Business and logistics",
+  "hammer-screwdriver delivery logistics freight "
+ ],
+ [
+  "excavator",
+  "Excavator",
+  "Business and logistics",
+  "excavator delivery logistics freight "
+ ],
+ [
+  "toolbox",
+  "Toolbox",
+  "Business and logistics",
+  "toolbox delivery logistics freight "
+ ],
+ [
+  "motorbike-electric",
+  "Motorbike electric",
+  "Business and logistics",
+  "motorbike-electric delivery logistics freight "
+ ],
+ [
+  "cash",
+  "Cash",
+  "Business and logistics",
+  "cash delivery logistics freight "
+ ],
+ [
+  "cash-multiple",
+  "Cash multiple",
+  "Business and logistics",
+  "cash-multiple delivery logistics freight "
+ ],
+ [
+  "chart-line",
+  "Chart line",
+  "Business and logistics",
+  "chart-line delivery logistics freight "
+ ],
+ [
+  "laptop",
+  "Laptop",
+  "Business and logistics",
+  "laptop delivery logistics freight "
+ ],
+ [
+  "desktop-classic",
+  "Desktop classic",
+  "Business and logistics",
+  "desktop-classic delivery logistics freight "
+ ],
+ [
+  "printer",
+  "Printer",
+  "Business and logistics",
+  "printer delivery logistics freight "
+ ],
+ [
+  "account-group",
+  "Account group",
+  "Business and logistics",
+  "account-group delivery logistics freight "
+ ],
+ [
+  "wifi-marker",
+  "Wifi marker",
+  "Business and logistics",
+  "wifi-marker delivery logistics freight "
+ ],
+ [
+  "shopping-search",
+  "Shopping search",
+  "Business and logistics",
+  "shopping-search delivery logistics freight "
+ ],
+ [
+  "store-marker",
+  "Store marker",
+  "Business and logistics",
+  "store-marker delivery logistics freight "
+ ],
+ [
+  "taj-mahal",
+  "Taj Mahal",
+  "Landmarks",
+  "India Agra"
+ ],
+ [
+  "india-gate",
+  "India Gate",
+  "Landmarks",
+  "India Delhi"
+ ],
+ [
+  "eiffel-tower",
+  "Eiffel Tower",
+  "Landmarks",
+  "Paris France"
+ ],
+ [
+  "big-ben",
+  "Big Ben",
+  "Landmarks",
+  "London England UK"
+ ],
+ [
+  "fuji",
+  "Mount Fuji",
+  "Landmarks",
+  "Japan volcano"
+ ],
+ [
+  "giza",
+  "Pyramids of Giza",
+  "Landmarks",
+  "Egypt Cairo"
+ ],
+ [
+  "burj-khalifa",
+  "Burj Khalifa",
+  "Landmarks",
+  "Dubai UAE"
+ ],
+ [
+  "golden-gate",
+  "Golden Gate Bridge",
+  "Landmarks",
+  "San Francisco USA"
+ ],
+ [
+  "petronas",
+  "Petronas Twin Towers",
+  "Landmarks",
+  "Malaysia Kuala Lumpur"
+ ],
+ [
+  "flag-af",
+  "Afghanistan",
+  "Country flags",
+  "af Asia "
+ ],
+ [
+  "flag-ax",
+  "Aland Islands",
+  "Country flags",
+  "ax Europe "
+ ],
+ [
+  "flag-al",
+  "Albania",
+  "Country flags",
+  "al Europe "
+ ],
+ [
+  "flag-dz",
+  "Algeria",
+  "Country flags",
+  "dz Africa "
+ ],
+ [
+  "flag-as",
+  "American Samoa",
+  "Country flags",
+  "as Oceania "
+ ],
+ [
+  "flag-ad",
+  "Andorra",
+  "Country flags",
+  "ad Europe "
+ ],
+ [
+  "flag-ao",
+  "Angola",
+  "Country flags",
+  "ao Africa "
+ ],
+ [
+  "flag-ai",
+  "Anguilla",
+  "Country flags",
+  "ai North America "
+ ],
+ [
+  "flag-aq",
+  "Antarctica",
+  "Country flags",
+  "aq  "
+ ],
+ [
+  "flag-ag",
+  "Antigua and Barbuda",
+  "Country flags",
+  "ag North America "
+ ],
+ [
+  "flag-ar",
+  "Argentina",
+  "Country flags",
+  "ar South America "
+ ],
+ [
+  "flag-am",
+  "Armenia",
+  "Country flags",
+  "am Asia "
+ ],
+ [
+  "flag-aw",
+  "Aruba",
+  "Country flags",
+  "aw South America "
+ ],
+ [
+  "flag-au",
+  "Australia",
+  "Country flags",
+  "au Oceania "
+ ],
+ [
+  "flag-at",
+  "Austria",
+  "Country flags",
+  "at Europe "
+ ],
+ [
+  "flag-az",
+  "Azerbaijan",
+  "Country flags",
+  "az Asia "
+ ],
+ [
+  "flag-bs",
+  "Bahamas",
+  "Country flags",
+  "bs North America "
+ ],
+ [
+  "flag-bh",
+  "Bahrain",
+  "Country flags",
+  "bh Asia "
+ ],
+ [
+  "flag-bd",
+  "Bangladesh",
+  "Country flags",
+  "bd Asia "
+ ],
+ [
+  "flag-bb",
+  "Barbados",
+  "Country flags",
+  "bb North America "
+ ],
+ [
+  "flag-by",
+  "Belarus",
+  "Country flags",
+  "by Europe "
+ ],
+ [
+  "flag-be",
+  "Belgium",
+  "Country flags",
+  "be Europe "
+ ],
+ [
+  "flag-bz",
+  "Belize",
+  "Country flags",
+  "bz North America "
+ ],
+ [
+  "flag-bj",
+  "Benin",
+  "Country flags",
+  "bj Africa "
+ ],
+ [
+  "flag-bm",
+  "Bermuda",
+  "Country flags",
+  "bm North America "
+ ],
+ [
+  "flag-bt",
+  "Bhutan",
+  "Country flags",
+  "bt Asia "
+ ],
+ [
+  "flag-bo",
+  "Bolivia",
+  "Country flags",
+  "bo South America "
+ ],
+ [
+  "flag-bq",
+  "Bonaire, Sint Eustatius and Saba",
+  "Country flags",
+  "bq South America "
+ ],
+ [
+  "flag-ba",
+  "Bosnia and Herzegovina",
+  "Country flags",
+  "ba Europe "
+ ],
+ [
+  "flag-bw",
+  "Botswana",
+  "Country flags",
+  "bw Africa "
+ ],
+ [
+  "flag-bv",
+  "Bouvet Island",
+  "Country flags",
+  "bv  "
+ ],
+ [
+  "flag-br",
+  "Brazil",
+  "Country flags",
+  "br South America "
+ ],
+ [
+  "flag-io",
+  "British Indian Ocean Territory",
+  "Country flags",
+  "io Asia "
+ ],
+ [
+  "flag-bn",
+  "Brunei Darussalam",
+  "Country flags",
+  "bn Asia "
+ ],
+ [
+  "flag-bg",
+  "Bulgaria",
+  "Country flags",
+  "bg Europe "
+ ],
+ [
+  "flag-bf",
+  "Burkina Faso",
+  "Country flags",
+  "bf Africa "
+ ],
+ [
+  "flag-bi",
+  "Burundi",
+  "Country flags",
+  "bi Africa "
+ ],
+ [
+  "flag-cv",
+  "Cabo Verde",
+  "Country flags",
+  "cv Africa "
+ ],
+ [
+  "flag-kh",
+  "Cambodia",
+  "Country flags",
+  "kh Asia "
+ ],
+ [
+  "flag-cm",
+  "Cameroon",
+  "Country flags",
+  "cm Africa "
+ ],
+ [
+  "flag-ca",
+  "Canada",
+  "Country flags",
+  "ca North America "
+ ],
+ [
+  "flag-ky",
+  "Cayman Islands",
+  "Country flags",
+  "ky North America "
+ ],
+ [
+  "flag-cf",
+  "Central African Republic",
+  "Country flags",
+  "cf Africa "
+ ],
+ [
+  "flag-td",
+  "Chad",
+  "Country flags",
+  "td Africa "
+ ],
+ [
+  "flag-cl",
+  "Chile",
+  "Country flags",
+  "cl South America "
+ ],
+ [
+  "flag-cn",
+  "China",
+  "Country flags",
+  "cn Asia "
+ ],
+ [
+  "flag-cx",
+  "Christmas Island",
+  "Country flags",
+  "cx Asia "
+ ],
+ [
+  "flag-cc",
+  "Cocos (Keeling) Islands",
+  "Country flags",
+  "cc Asia "
+ ],
+ [
+  "flag-co",
+  "Colombia",
+  "Country flags",
+  "co South America "
+ ],
+ [
+  "flag-km",
+  "Comoros",
+  "Country flags",
+  "km Africa "
+ ],
+ [
+  "flag-ck",
+  "Cook Islands",
+  "Country flags",
+  "ck Oceania "
+ ],
+ [
+  "flag-cr",
+  "Costa Rica",
+  "Country flags",
+  "cr North America "
+ ],
+ [
+  "flag-hr",
+  "Croatia",
+  "Country flags",
+  "hr Europe "
+ ],
+ [
+  "flag-cu",
+  "Cuba",
+  "Country flags",
+  "cu North America "
+ ],
+ [
+  "flag-cw",
+  "Curaçao",
+  "Country flags",
+  "cw South America "
+ ],
+ [
+  "flag-cy",
+  "Cyprus",
+  "Country flags",
+  "cy Europe "
+ ],
+ [
+  "flag-cz",
+  "Czech Republic",
+  "Country flags",
+  "cz Europe "
+ ],
+ [
+  "flag-ci",
+  "Côte d'Ivoire",
+  "Country flags",
+  "ci Africa "
+ ],
+ [
+  "flag-cd",
+  "Democratic Republic of the Congo",
+  "Country flags",
+  "cd Africa "
+ ],
+ [
+  "flag-dk",
+  "Denmark",
+  "Country flags",
+  "dk Europe "
+ ],
+ [
+  "flag-dj",
+  "Djibouti",
+  "Country flags",
+  "dj Africa "
+ ],
+ [
+  "flag-dm",
+  "Dominica",
+  "Country flags",
+  "dm North America "
+ ],
+ [
+  "flag-do",
+  "Dominican Republic",
+  "Country flags",
+  "do North America "
+ ],
+ [
+  "flag-ec",
+  "Ecuador",
+  "Country flags",
+  "ec South America "
+ ],
+ [
+  "flag-eg",
+  "Egypt",
+  "Country flags",
+  "eg Africa "
+ ],
+ [
+  "flag-sv",
+  "El Salvador",
+  "Country flags",
+  "sv North America "
+ ],
+ [
+  "flag-gq",
+  "Equatorial Guinea",
+  "Country flags",
+  "gq Africa "
+ ],
+ [
+  "flag-er",
+  "Eritrea",
+  "Country flags",
+  "er Africa "
+ ],
+ [
+  "flag-ee",
+  "Estonia",
+  "Country flags",
+  "ee Europe "
+ ],
+ [
+  "flag-sz",
+  "Eswatini",
+  "Country flags",
+  "sz Africa "
+ ],
+ [
+  "flag-et",
+  "Ethiopia",
+  "Country flags",
+  "et Africa "
+ ],
+ [
+  "flag-fk",
+  "Falkland Islands",
+  "Country flags",
+  "fk South America "
+ ],
+ [
+  "flag-fo",
+  "Faroe Islands",
+  "Country flags",
+  "fo Europe "
+ ],
+ [
+  "flag-fm",
+  "Federated States of Micronesia",
+  "Country flags",
+  "fm Oceania "
+ ],
+ [
+  "flag-fj",
+  "Fiji",
+  "Country flags",
+  "fj Oceania "
+ ],
+ [
+  "flag-fi",
+  "Finland",
+  "Country flags",
+  "fi Europe "
+ ],
+ [
+  "flag-fr",
+  "France",
+  "Country flags",
+  "fr Europe "
+ ],
+ [
+  "flag-gf",
+  "French Guiana",
+  "Country flags",
+  "gf South America "
+ ],
+ [
+  "flag-pf",
+  "French Polynesia",
+  "Country flags",
+  "pf Oceania "
+ ],
+ [
+  "flag-tf",
+  "French Southern Territories",
+  "Country flags",
+  "tf Africa "
+ ],
+ [
+  "flag-ga",
+  "Gabon",
+  "Country flags",
+  "ga Africa "
+ ],
+ [
+  "flag-gm",
+  "Gambia",
+  "Country flags",
+  "gm Africa "
+ ],
+ [
+  "flag-ge",
+  "Georgia",
+  "Country flags",
+  "ge Asia "
+ ],
+ [
+  "flag-de",
+  "Germany",
+  "Country flags",
+  "de Europe "
+ ],
+ [
+  "flag-gh",
+  "Ghana",
+  "Country flags",
+  "gh Africa "
+ ],
+ [
+  "flag-gi",
+  "Gibraltar",
+  "Country flags",
+  "gi Europe "
+ ],
+ [
+  "flag-gr",
+  "Greece",
+  "Country flags",
+  "gr Europe "
+ ],
+ [
+  "flag-gl",
+  "Greenland",
+  "Country flags",
+  "gl North America "
+ ],
+ [
+  "flag-gd",
+  "Grenada",
+  "Country flags",
+  "gd North America "
+ ],
+ [
+  "flag-gp",
+  "Guadeloupe",
+  "Country flags",
+  "gp North America "
+ ],
+ [
+  "flag-gu",
+  "Guam",
+  "Country flags",
+  "gu Oceania "
+ ],
+ [
+  "flag-gt",
+  "Guatemala",
+  "Country flags",
+  "gt North America "
+ ],
+ [
+  "flag-gg",
+  "Guernsey",
+  "Country flags",
+  "gg Europe "
+ ],
+ [
+  "flag-gn",
+  "Guinea",
+  "Country flags",
+  "gn Africa "
+ ],
+ [
+  "flag-gw",
+  "Guinea-Bissau",
+  "Country flags",
+  "gw Africa "
+ ],
+ [
+  "flag-gy",
+  "Guyana",
+  "Country flags",
+  "gy South America "
+ ],
+ [
+  "flag-ht",
+  "Haiti",
+  "Country flags",
+  "ht North America "
+ ],
+ [
+  "flag-hm",
+  "Heard Island and McDonald Islands",
+  "Country flags",
+  "hm  "
+ ],
+ [
+  "flag-va",
+  "Holy See",
+  "Country flags",
+  "va Europe "
+ ],
+ [
+  "flag-hn",
+  "Honduras",
+  "Country flags",
+  "hn North America "
+ ],
+ [
+  "flag-hk",
+  "Hong Kong",
+  "Country flags",
+  "hk Asia "
+ ],
+ [
+  "flag-hu",
+  "Hungary",
+  "Country flags",
+  "hu Europe "
+ ],
+ [
+  "flag-is",
+  "Iceland",
+  "Country flags",
+  "is Europe "
+ ],
+ [
+  "flag-in",
+  "India",
+  "Country flags",
+  "in Asia Bharat"
+ ],
+ [
+  "flag-id",
+  "Indonesia",
+  "Country flags",
+  "id Asia "
+ ],
+ [
+  "flag-ir",
+  "Iran",
+  "Country flags",
+  "ir Asia "
+ ],
+ [
+  "flag-iq",
+  "Iraq",
+  "Country flags",
+  "iq Asia "
+ ],
+ [
+  "flag-ie",
+  "Ireland",
+  "Country flags",
+  "ie Europe "
+ ],
+ [
+  "flag-im",
+  "Isle of Man",
+  "Country flags",
+  "im Europe "
+ ],
+ [
+  "flag-il",
+  "Israel",
+  "Country flags",
+  "il Asia "
+ ],
+ [
+  "flag-it",
+  "Italy",
+  "Country flags",
+  "it Europe "
+ ],
+ [
+  "flag-jm",
+  "Jamaica",
+  "Country flags",
+  "jm North America "
+ ],
+ [
+  "flag-jp",
+  "Japan",
+  "Country flags",
+  "jp Asia "
+ ],
+ [
+  "flag-je",
+  "Jersey",
+  "Country flags",
+  "je Europe "
+ ],
+ [
+  "flag-jo",
+  "Jordan",
+  "Country flags",
+  "jo Asia "
+ ],
+ [
+  "flag-kz",
+  "Kazakhstan",
+  "Country flags",
+  "kz Asia "
+ ],
+ [
+  "flag-ke",
+  "Kenya",
+  "Country flags",
+  "ke Africa "
+ ],
+ [
+  "flag-ki",
+  "Kiribati",
+  "Country flags",
+  "ki Oceania "
+ ],
+ [
+  "flag-kw",
+  "Kuwait",
+  "Country flags",
+  "kw Asia "
+ ],
+ [
+  "flag-kg",
+  "Kyrgyzstan",
+  "Country flags",
+  "kg Asia "
+ ],
+ [
+  "flag-la",
+  "Laos",
+  "Country flags",
+  "la Asia "
+ ],
+ [
+  "flag-lv",
+  "Latvia",
+  "Country flags",
+  "lv Europe "
+ ],
+ [
+  "flag-lb",
+  "Lebanon",
+  "Country flags",
+  "lb Asia "
+ ],
+ [
+  "flag-ls",
+  "Lesotho",
+  "Country flags",
+  "ls Africa "
+ ],
+ [
+  "flag-lr",
+  "Liberia",
+  "Country flags",
+  "lr Africa "
+ ],
+ [
+  "flag-ly",
+  "Libya",
+  "Country flags",
+  "ly Africa "
+ ],
+ [
+  "flag-li",
+  "Liechtenstein",
+  "Country flags",
+  "li Europe "
+ ],
+ [
+  "flag-lt",
+  "Lithuania",
+  "Country flags",
+  "lt Europe "
+ ],
+ [
+  "flag-lu",
+  "Luxembourg",
+  "Country flags",
+  "lu Europe "
+ ],
+ [
+  "flag-mo",
+  "Macau",
+  "Country flags",
+  "mo Asia "
+ ],
+ [
+  "flag-mg",
+  "Madagascar",
+  "Country flags",
+  "mg Africa "
+ ],
+ [
+  "flag-mw",
+  "Malawi",
+  "Country flags",
+  "mw Africa "
+ ],
+ [
+  "flag-my",
+  "Malaysia",
+  "Country flags",
+  "my Asia "
+ ],
+ [
+  "flag-mv",
+  "Maldives",
+  "Country flags",
+  "mv Asia "
+ ],
+ [
+  "flag-ml",
+  "Mali",
+  "Country flags",
+  "ml Africa "
+ ],
+ [
+  "flag-mt",
+  "Malta",
+  "Country flags",
+  "mt Europe "
+ ],
+ [
+  "flag-mh",
+  "Marshall Islands",
+  "Country flags",
+  "mh Oceania "
+ ],
+ [
+  "flag-mq",
+  "Martinique",
+  "Country flags",
+  "mq North America "
+ ],
+ [
+  "flag-mr",
+  "Mauritania",
+  "Country flags",
+  "mr Africa "
+ ],
+ [
+  "flag-mu",
+  "Mauritius",
+  "Country flags",
+  "mu Africa "
+ ],
+ [
+  "flag-yt",
+  "Mayotte",
+  "Country flags",
+  "yt Africa "
+ ],
+ [
+  "flag-mx",
+  "Mexico",
+  "Country flags",
+  "mx North America "
+ ],
+ [
+  "flag-md",
+  "Moldova",
+  "Country flags",
+  "md Europe "
+ ],
+ [
+  "flag-mc",
+  "Monaco",
+  "Country flags",
+  "mc Europe "
+ ],
+ [
+  "flag-mn",
+  "Mongolia",
+  "Country flags",
+  "mn Asia "
+ ],
+ [
+  "flag-me",
+  "Montenegro",
+  "Country flags",
+  "me Europe "
+ ],
+ [
+  "flag-ms",
+  "Montserrat",
+  "Country flags",
+  "ms North America "
+ ],
+ [
+  "flag-ma",
+  "Morocco",
+  "Country flags",
+  "ma Africa "
+ ],
+ [
+  "flag-mz",
+  "Mozambique",
+  "Country flags",
+  "mz Africa "
+ ],
+ [
+  "flag-mm",
+  "Myanmar",
+  "Country flags",
+  "mm Asia "
+ ],
+ [
+  "flag-na",
+  "Namibia",
+  "Country flags",
+  "na Africa "
+ ],
+ [
+  "flag-nr",
+  "Nauru",
+  "Country flags",
+  "nr Oceania "
+ ],
+ [
+  "flag-np",
+  "Nepal",
+  "Country flags",
+  "np Asia "
+ ],
+ [
+  "flag-nl",
+  "Netherlands",
+  "Country flags",
+  "nl Europe "
+ ],
+ [
+  "flag-nc",
+  "New Caledonia",
+  "Country flags",
+  "nc Oceania "
+ ],
+ [
+  "flag-nz",
+  "New Zealand",
+  "Country flags",
+  "nz Oceania "
+ ],
+ [
+  "flag-ni",
+  "Nicaragua",
+  "Country flags",
+  "ni North America "
+ ],
+ [
+  "flag-ne",
+  "Niger",
+  "Country flags",
+  "ne Africa "
+ ],
+ [
+  "flag-ng",
+  "Nigeria",
+  "Country flags",
+  "ng Africa "
+ ],
+ [
+  "flag-nu",
+  "Niue",
+  "Country flags",
+  "nu Oceania "
+ ],
+ [
+  "flag-nf",
+  "Norfolk Island",
+  "Country flags",
+  "nf Oceania "
+ ],
+ [
+  "flag-kp",
+  "North Korea",
+  "Country flags",
+  "kp Asia "
+ ],
+ [
+  "flag-mk",
+  "North Macedonia",
+  "Country flags",
+  "mk Europe "
+ ],
+ [
+  "flag-mp",
+  "Northern Mariana Islands",
+  "Country flags",
+  "mp Oceania "
+ ],
+ [
+  "flag-no",
+  "Norway",
+  "Country flags",
+  "no Europe "
+ ],
+ [
+  "flag-om",
+  "Oman",
+  "Country flags",
+  "om Asia "
+ ],
+ [
+  "flag-pk",
+  "Pakistan",
+  "Country flags",
+  "pk Asia "
+ ],
+ [
+  "flag-pw",
+  "Palau",
+  "Country flags",
+  "pw Oceania "
+ ],
+ [
+  "flag-pa",
+  "Panama",
+  "Country flags",
+  "pa North America "
+ ],
+ [
+  "flag-pg",
+  "Papua New Guinea",
+  "Country flags",
+  "pg Oceania "
+ ],
+ [
+  "flag-py",
+  "Paraguay",
+  "Country flags",
+  "py South America "
+ ],
+ [
+  "flag-pe",
+  "Peru",
+  "Country flags",
+  "pe South America "
+ ],
+ [
+  "flag-ph",
+  "Philippines",
+  "Country flags",
+  "ph Asia "
+ ],
+ [
+  "flag-pn",
+  "Pitcairn",
+  "Country flags",
+  "pn Oceania "
+ ],
+ [
+  "flag-pl",
+  "Poland",
+  "Country flags",
+  "pl Europe "
+ ],
+ [
+  "flag-pt",
+  "Portugal",
+  "Country flags",
+  "pt Europe "
+ ],
+ [
+  "flag-pr",
+  "Puerto Rico",
+  "Country flags",
+  "pr North America "
+ ],
+ [
+  "flag-qa",
+  "Qatar",
+  "Country flags",
+  "qa Asia "
+ ],
+ [
+  "flag-cg",
+  "Republic of the Congo",
+  "Country flags",
+  "cg Africa "
+ ],
+ [
+  "flag-ro",
+  "Romania",
+  "Country flags",
+  "ro Europe "
+ ],
+ [
+  "flag-ru",
+  "Russia",
+  "Country flags",
+  "ru Europe "
+ ],
+ [
+  "flag-rw",
+  "Rwanda",
+  "Country flags",
+  "rw Africa "
+ ],
+ [
+  "flag-re",
+  "Réunion",
+  "Country flags",
+  "re Africa "
+ ],
+ [
+  "flag-bl",
+  "Saint Barthélemy",
+  "Country flags",
+  "bl North America "
+ ],
+ [
+  "flag-sh",
+  "Saint Helena, Ascension and Tristan da Cunha",
+  "Country flags",
+  "sh Africa "
+ ],
+ [
+  "flag-kn",
+  "Saint Kitts and Nevis",
+  "Country flags",
+  "kn North America "
+ ],
+ [
+  "flag-lc",
+  "Saint Lucia",
+  "Country flags",
+  "lc North America "
+ ],
+ [
+  "flag-mf",
+  "Saint Martin",
+  "Country flags",
+  "mf North America "
+ ],
+ [
+  "flag-pm",
+  "Saint Pierre and Miquelon",
+  "Country flags",
+  "pm North America "
+ ],
+ [
+  "flag-vc",
+  "Saint Vincent and the Grenadines",
+  "Country flags",
+  "vc North America "
+ ],
+ [
+  "flag-ws",
+  "Samoa",
+  "Country flags",
+  "ws Oceania "
+ ],
+ [
+  "flag-sm",
+  "San Marino",
+  "Country flags",
+  "sm Europe "
+ ],
+ [
+  "flag-st",
+  "Sao Tome and Principe",
+  "Country flags",
+  "st Africa "
+ ],
+ [
+  "flag-sa",
+  "Saudi Arabia",
+  "Country flags",
+  "sa Asia "
+ ],
+ [
+  "flag-sn",
+  "Senegal",
+  "Country flags",
+  "sn Africa "
+ ],
+ [
+  "flag-rs",
+  "Serbia",
+  "Country flags",
+  "rs Europe "
+ ],
+ [
+  "flag-sc",
+  "Seychelles",
+  "Country flags",
+  "sc Africa "
+ ],
+ [
+  "flag-sl",
+  "Sierra Leone",
+  "Country flags",
+  "sl Africa "
+ ],
+ [
+  "flag-sg",
+  "Singapore",
+  "Country flags",
+  "sg Asia "
+ ],
+ [
+  "flag-sx",
+  "Sint Maarten",
+  "Country flags",
+  "sx North America "
+ ],
+ [
+  "flag-sk",
+  "Slovakia",
+  "Country flags",
+  "sk Europe "
+ ],
+ [
+  "flag-si",
+  "Slovenia",
+  "Country flags",
+  "si Europe "
+ ],
+ [
+  "flag-sb",
+  "Solomon Islands",
+  "Country flags",
+  "sb Oceania "
+ ],
+ [
+  "flag-so",
+  "Somalia",
+  "Country flags",
+  "so Africa "
+ ],
+ [
+  "flag-za",
+  "South Africa",
+  "Country flags",
+  "za Africa "
+ ],
+ [
+  "flag-gs",
+  "South Georgia and the South Sandwich Islands",
+  "Country flags",
+  "gs Antarctica "
+ ],
+ [
+  "flag-kr",
+  "South Korea",
+  "Country flags",
+  "kr Asia "
+ ],
+ [
+  "flag-ss",
+  "South Sudan",
+  "Country flags",
+  "ss Africa "
+ ],
+ [
+  "flag-es",
+  "Spain",
+  "Country flags",
+  "es Europe "
+ ],
+ [
+  "flag-lk",
+  "Sri Lanka",
+  "Country flags",
+  "lk Asia "
+ ],
+ [
+  "flag-ps",
+  "State of Palestine",
+  "Country flags",
+  "ps Asia "
+ ],
+ [
+  "flag-sd",
+  "Sudan",
+  "Country flags",
+  "sd Africa "
+ ],
+ [
+  "flag-sr",
+  "Suriname",
+  "Country flags",
+  "sr South America "
+ ],
+ [
+  "flag-sj",
+  "Svalbard and Jan Mayen",
+  "Country flags",
+  "sj Europe "
+ ],
+ [
+  "flag-se",
+  "Sweden",
+  "Country flags",
+  "se Europe "
+ ],
+ [
+  "flag-ch",
+  "Switzerland",
+  "Country flags",
+  "ch Europe "
+ ],
+ [
+  "flag-sy",
+  "Syria",
+  "Country flags",
+  "sy Asia "
+ ],
+ [
+  "flag-tw",
+  "Taiwan",
+  "Country flags",
+  "tw Asia "
+ ],
+ [
+  "flag-tj",
+  "Tajikistan",
+  "Country flags",
+  "tj Asia "
+ ],
+ [
+  "flag-tz",
+  "Tanzania",
+  "Country flags",
+  "tz Africa "
+ ],
+ [
+  "flag-th",
+  "Thailand",
+  "Country flags",
+  "th Asia "
+ ],
+ [
+  "flag-tl",
+  "Timor-Leste",
+  "Country flags",
+  "tl Asia "
+ ],
+ [
+  "flag-tg",
+  "Togo",
+  "Country flags",
+  "tg Africa "
+ ],
+ [
+  "flag-tk",
+  "Tokelau",
+  "Country flags",
+  "tk Oceania "
+ ],
+ [
+  "flag-to",
+  "Tonga",
+  "Country flags",
+  "to Oceania "
+ ],
+ [
+  "flag-tt",
+  "Trinidad and Tobago",
+  "Country flags",
+  "tt South America "
+ ],
+ [
+  "flag-tn",
+  "Tunisia",
+  "Country flags",
+  "tn Africa "
+ ],
+ [
+  "flag-tm",
+  "Turkmenistan",
+  "Country flags",
+  "tm Asia "
+ ],
+ [
+  "flag-tc",
+  "Turks and Caicos Islands",
+  "Country flags",
+  "tc North America "
+ ],
+ [
+  "flag-tv",
+  "Tuvalu",
+  "Country flags",
+  "tv Oceania "
+ ],
+ [
+  "flag-tr",
+  "Türkiye",
+  "Country flags",
+  "tr Asia "
+ ],
+ [
+  "flag-ug",
+  "Uganda",
+  "Country flags",
+  "ug Africa "
+ ],
+ [
+  "flag-ua",
+  "Ukraine",
+  "Country flags",
+  "ua Europe "
+ ],
+ [
+  "flag-ae",
+  "United Arab Emirates",
+  "Country flags",
+  "ae Asia "
+ ],
+ [
+  "flag-gb",
+  "United Kingdom",
+  "Country flags",
+  "gb Europe UK Britain"
+ ],
+ [
+  "flag-um",
+  "United States Minor Outlying Islands",
+  "Country flags",
+  "um North America "
+ ],
+ [
+  "flag-us",
+  "United States of America",
+  "Country flags",
+  "us North America USA America"
+ ],
+ [
+  "flag-uy",
+  "Uruguay",
+  "Country flags",
+  "uy South America "
+ ],
+ [
+  "flag-uz",
+  "Uzbekistan",
+  "Country flags",
+  "uz Asia "
+ ],
+ [
+  "flag-vu",
+  "Vanuatu",
+  "Country flags",
+  "vu Oceania "
+ ],
+ [
+  "flag-ve",
+  "Venezuela",
+  "Country flags",
+  "ve South America "
+ ],
+ [
+  "flag-vn",
+  "Vietnam",
+  "Country flags",
+  "vn Asia "
+ ],
+ [
+  "flag-vg",
+  "Virgin Islands (British)",
+  "Country flags",
+  "vg North America "
+ ],
+ [
+  "flag-vi",
+  "Virgin Islands (U.S.)",
+  "Country flags",
+  "vi North America "
+ ],
+ [
+  "flag-wf",
+  "Wallis and Futuna",
+  "Country flags",
+  "wf Oceania "
+ ],
+ [
+  "flag-eh",
+  "Western Sahara",
+  "Country flags",
+  "eh Africa "
+ ],
+ [
+  "flag-ye",
+  "Yemen",
+  "Country flags",
+  "ye Asia "
+ ],
+ [
+  "flag-zm",
+  "Zambia",
+  "Country flags",
+  "zm Africa "
+ ],
+ [
+  "flag-zw",
+  "Zimbabwe",
+  "Country flags",
+  "zw Africa "
+ ],
+ [
+  "pharmacy",
+  "Pharmacy",
+  "Public services",
+  "medical medicine chemist health"
+ ],
+ [
+  "museum",
+  "Museum",
+  "Travel and tourism",
+  "gallery art tourism"
+ ],
+ [
+  "station",
+  "Railway station",
+  "Transportation",
+  "train rail stop"
+ ],
+ [
+  "flag-un",
+  "United Nations",
+  "Country flags",
+  "international organization"
+ ]
+]

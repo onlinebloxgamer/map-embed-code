@@ -1,0 +1,6 @@
+---
+import Icon from './Icon.astro';
+interface Props { tool: string; label: string; initial?: string }
+const { tool, label, initial } = Astro.props;
+---
+<button type="button" class="draw-icon" data-tool={tool} aria-label={label} data-tip={label} aria-pressed={tool === initial}><Icon name={tool}/></button>

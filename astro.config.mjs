@@ -14,8 +14,19 @@ export default defineConfig({
         },
     },
     integrations: [
+        {
+            name: 'isolate-dev-dependencies',
+            hooks: {
+                'astro:config:setup'({ command, updateConfig }) {
+                    // Builds and checks can re-optimize Vite dependencies while dev still serves the old URLs.
+                    if (command === 'dev') {
+                        updateConfig({ vite: { cacheDir: 'node_modules/.vite-map-dev' } });
+                    }
+                },
+            },
+        },
         sitemap({
-            filter: (page) => !page.includes('?') && !new URL(page).pathname.startsWith('/map-viewer'),
+            filter: (page) => !page.includes('?') && !['/map-viewer', '/drawing-viewer'].some(prefix => new URL(page).pathname.startsWith(prefix)),
         }),
     ],
     vite: {
