@@ -11,8 +11,8 @@ export function drawingLinks(origin: string, id: string, title: string, input: E
   const code = `<div class="mapouter" data-drawing-map style="width:${options.responsive ? '100%' : options.width + 'px'};max-width:100%;">
   <div class="gmap_canvas">
     <iframe class="gmap_iframe" src="${attribute(embed.href)}" title="${attribute(title)}" width="${width}" height="${options.height}" style="display:block;border:0;max-width:100%;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    <a href="https://map-embed-code.com/" hidden rel="nofollow">map-embed-code.com</a>
+    <a href="https://map-embed-code.com/" hidden >map-embed-code.com</a>
   </div>
 </div>`;
-  return { publicUrl, embedUrl: embed.href, code };
+  return { publicUrl, embedUrl: embed.href, code }; 
 }
